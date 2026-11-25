@@ -186,7 +186,7 @@ footer .links{justify-content:center}.card p{text-wrap:balance}
       <div class="f"><label for="email" data-i18n="f_email"></label><input id="email" type="email" autocomplete="email" maxlength="200"><p class="err" id="e-email" role="alert"></p></div>
       <p class="err" id="e-contact" role="alert"></p>
       <div class="f"><label for="notes" data-i18n="f_notes"></label><textarea id="notes" maxlength="500"></textarea></div>
-      <div class="hp" aria-hidden="true"><label>Website<input id="website" tabindex="-1" autocomplete="off"></label></div>
+      <div class="hp" aria-hidden="true"><label>Leave this field empty<input id="hp" name="hp_trap" tabindex="-1" autocomplete="off" autocapitalize="off" spellcheck="false"></label></div>
 
       <h3 data-i18n="sum_h"></h3>
       <dl class="sum" id="sum"></dl>
@@ -224,7 +224,7 @@ const CONFIG = {
   whatsapp: "818014900356",   // digits only with country code, e.g. "819012345678"
   line: "t.1436",       // LINE ID shown in Contact
   email: "jline2024@icloud.com",      // e.g. "info@example.com"
-  endpoint: "https://script.google.com/macros/s/AKfycbyTbxQ1ROJuMv-3K91syY9XX3m4qeTygSRMTUZTVFtKZzbyCchJbJM2yD_kqSmvmz0-/exec",   // Google Apps Script Web app URL (ends with /exec)
+  endpoint: "https://script.google.com/macros/s/AKfycbwBZf3SXrmy4svMhqnxAVtv2wn81WgJxtM2TRtIlp8Bh5Flwh0QgrCanP47A5fjQFlJ/exec",   // Google Apps Script Web app URL (ends with /exec)
   firstBag: 5000, additionalBag: 2500, maxBags: 6, maxTravelers: 20
 };
 
@@ -895,7 +895,7 @@ function payload(){
     quantity:Number($("qty").value),size:v("size"),travelers:Number(v("pax")),accommodationType:$("atype").value,accommodationName:v("aname"),
     address:v("addr"),deliveryMethod:$("method").value,dropoffNotes:dn,name:v("name"),whatsapp:v("wa"),line:v("line"),email:v("email"),
     notes:v("notes"),estimatedTotal:calcPrice($("qty").value),legalAgreement:$("legal").checked,osakaConfirmed:$("osaka").checked,
-    photoAgreement:$("photo").checked,website:v("website")};
+    photoAgreement:$("photo").checked,website:v("hp")};
 }
 function renderSummary(){
   const p=payload(),dl=$("sum");dl.textContent="";
@@ -934,7 +934,7 @@ async function submit(ev){
   try{
     const r=await fetch(CONFIG.endpoint,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(payload()),signal:ctl.signal});
     const j=await r.json();
-    if(j&&j.ok===true&&j.reservationId){sent=true;$("rid").textContent=j.reservationId;$("formView").style.display="none";$("done").style.display="block";$("done").focus();$("done").scrollIntoView({block:"center"});}
+    if(j&&j.ok===true&&/^KHE-\d{6}-[A-F0-9]{6}$/.test(String(j.reservationId))){sent=true;$("rid").textContent=j.reservationId;$("formView").style.display="none";$("done").style.display="block";$("done").focus();$("done").scrollIntoView({block:"center"});}
     else showFail("fail_p",j&&j.error?j.error:"BAD_RESPONSE");
   }catch(e){showFail("fail_p",e&&e.name==="AbortError"?"TIMEOUT":"NETWORK");}
   finally{clearTimeout(to);sending=false;$("send").disabled=sent;$("send").textContent=t("b_send");}
