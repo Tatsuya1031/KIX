@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#1d2c47">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%231d2c47%27/%3E%3Ctext x=%2732%27 y=%2742%27 font-size=%2722%27 font-weight=%27700%27 text-anchor=%27middle%27 fill=%27%23f6f2ea%27 font-family=%27Georgia,serif%27%3EKIX%3C/text%3E%3C/svg%3E">
 <title>KIX Hands-Free Express – Same-day luggage delivery, Kansai Airport to Osaka</title>
-<meta name="description" content="Hand over your luggage at KIX and explore Osaka hands-free. Same-day delivery to accommodation in Osaka City is our target, subject to confirmation. From ¥5,000 for the first bag.">
+<meta name="description" content="Landed at KIX before check-in? Same-day luggage delivery to your Airbnb, guesthouse or accommodation in Osaka City. From ¥5,000 for the first bag.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="KIX Hands-Free Express – Luggage delivery from Kansai Airport to Osaka City">
 <meta property="og:description" content="Hand over your luggage at KIX and explore Osaka hands-free. From ¥5,000 for the first bag. Booking requests only; nothing is charged until confirmed.">
@@ -110,6 +110,8 @@ input[type=date],input[type=time]{-webkit-appearance:none;appearance:none;displa
 .dmo:focus-within{outline:2px solid var(--indigo);outline-offset:1px}
 .herono{font-size:.85rem;color:var(--mute);margin:14px 0 0;max-width:46em}
 .total .t-r b.sm{font-size:1.2rem;line-height:1.3;text-align:right}
+#hosts .wrap>p{text-align:center;max-width:40em;margin-left:auto;margin-right:auto}#hosts .btn{display:block;margin:0 auto;width:max-content;max-width:100%}
+.hl{list-style:none;margin:18px 0;padding:0;display:grid;gap:10px}.hl li{background:var(--card);border:1px solid var(--rule);border-left:3px solid var(--indigo);border-radius:4px;padding:14px 16px}
 </style>
 </head>
 <body>
@@ -165,28 +167,21 @@ input[type=date],input[type=time]{-webkit-appearance:none;appearance:none;displa
       <div class="f"><label for="date" data-i18n="f_date"></label><input id="date" type="date" required><p class="note" data-i18n="cutoff_p"></p><p class="err" id="e-date" role="alert"></p><div class="msg info hide" id="near"><span data-i18n="cutoff_hit"></span><br><a class="btn sec sm" id="nearWa" target="_blank" rel="noopener" data-i18n="consult_btn"></a></div></div>
       <div class="f"><label for="time" data-i18n="f_time"></label><input id="time" type="time" required><p class="note" data-i18n="f_time_note"></p><p class="err" id="e-time" role="alert"></p></div>
       </div>
-      <div class="f"><label for="flight" data-i18n="f_flight"></label><input id="flight" autocapitalize="characters" autocomplete="off" placeholder="JL123 / KE721 / MM102" required><p class="note" data-i18n="f_flight_note"></p><p class="err" id="e-flight" role="alert"></p></div>
+      <div class="f"><label for="flight" data-i18n="f_flight_opt"></label><input id="flight" autocapitalize="characters" autocomplete="off" placeholder="JL123 / KE721 / MM102"><p class="note" data-i18n="f_flight_note"></p><p class="err" id="e-flight" role="alert"></p></div>
     </div>
 
     <div class="step" data-step="2">
       <h3 class="sh" id="sh2" tabindex="-1" data-i18n="st2"></h3>
       <fieldset class="dm" id="g-dm"><legend data-i18n="dm_h"></legend><label class="dmo"><input type="radio" name="dmr" value="none" checked><span><b data-i18n="dm_acc"></b><small data-i18n="dm_acc_s"></small></span></label><label class="dmo"><input type="radio" name="dmr" value="direct"><span><b data-i18n="dm_direct"></b><small data-i18n="dm_direct_s"></small></span></label><label class="dmo"><input type="radio" name="dmr" value="locker"><span><b data-i18n="dm_locker"></b><small data-i18n="dm_locker_s"></small></span></label><label class="dmo"><input type="radio" name="dmr" value="out_of_area"><span><b data-i18n="dm_out"></b><small data-i18n="dm_out_s"></small></span></label><input type="hidden" id="svc" value="none"></fieldset>
-      <div class="f"><div class="lb" id="lb-size"><span data-i18n="f_size"></span><span class="cnt" id="cnt">0 / 6</span></div><ul class="szlist" id="g-size" aria-labelledby="lb-size"><li class="szrow"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="5" y="7" width="14" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg><div class="szt"><b data-i18n="szn_S"></b><small data-i18n="szc_S"></small></div><div class="ctr"><button type="button" class="cbtn" data-v="S" data-d="-1" data-i18n-aria="dec">−</button><output id="n-S">0</output><button type="button" class="cbtn" data-v="S" data-d="1" data-i18n-aria="inc">+</button></div></li><li class="szrow"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><rect x="5" y="7" width="14" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg><div class="szt"><b data-i18n="szn_M"></b><small data-i18n="szc_M"></small></div><div class="ctr"><button type="button" class="cbtn" data-v="M" data-d="-1" data-i18n-aria="dec">−</button><output id="n-M">0</output><button type="button" class="cbtn" data-v="M" data-d="1" data-i18n-aria="inc">+</button></div></li><li class="szrow"><svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><rect x="5" y="7" width="14" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg><div class="szt"><b data-i18n="szn_L"></b><small data-i18n="szc_L"></small></div><div class="ctr"><button type="button" class="cbtn" data-v="L" data-d="-1" data-i18n-aria="dec">−</button><output id="n-L">0</output><button type="button" class="cbtn" data-v="L" data-d="1" data-i18n-aria="inc">+</button></div></li><li class="szrow"><svg viewBox="0 0 24 24" width="40" height="40" aria-hidden="true"><rect x="5" y="7" width="14" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg><div class="szt"><b data-i18n="szn_X"></b><small data-i18n="szc_X"></small></div><div class="ctr"><button type="button" class="cbtn" data-v="XL" data-d="-1" data-i18n-aria="dec">−</button><output id="n-XL">0</output><button type="button" class="cbtn" data-v="XL" data-d="1" data-i18n-aria="inc">+</button></div></li></ul><p class="note" data-i18n="f_size_note"></p><div class="msg info"><b data-i18n="lim_h"></b><p data-i18n="lim_p"></p></div><select id="qty" class="vh" tabindex="-1" aria-hidden="true"></select><p class="err" id="e-qty" role="alert"></p></div>
+      <div class="f"><div class="lb" id="lb-size"><span data-i18n="f_qty"></span><span class="cnt" id="cnt">0 / 6</span></div><ul class="szlist" id="g-size" aria-labelledby="lb-size"><li class="szrow"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><rect x="5" y="7" width="14" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg><div class="szt"><b data-i18n="bag_row"></b></div><div class="ctr"><button type="button" class="cbtn" data-v="N" data-d="-1" data-i18n-aria="dec">−</button><output id="n-N">0</output><button type="button" class="cbtn" data-v="N" data-d="1" data-i18n-aria="inc">+</button></div></li></ul><p class="note" data-i18n="f_size_note"></p><div class="msg info"><b data-i18n="lim_h"></b><p data-i18n="lim_p"></p></div><select id="qty" class="vh" tabindex="-1" aria-hidden="true"></select><p class="err" id="e-qty" role="alert"></p></div>
       <div class="total" aria-live="polite"><div class="t-l"><span data-i18n="total"></span><small id="brk">—</small></div><div class="t-r"><b id="tot">—</b><small id="taxl"></small></div></div>
-      <div class="f"><label for="pax" data-i18n="f_pax"></label><div class="stp-wrap"><button type="button" class="stp" data-d="-1" data-i18n-aria="dec">−</button><input id="pax" type="number" inputmode="numeric" min="1" max="20" value="1" required><button type="button" class="stp" data-d="1" data-i18n-aria="inc">+</button></div><p class="note" data-i18n="f_pax_note"></p><p class="err" id="e-pax" role="alert"></p></div>
-      <div class="f chk"><input type="checkbox" id="photo"><label for="photo" data-i18n="f_photo"></label></div><p class="err" id="e-photo" role="alert"></p>
       <div id="boxAcc">
-      <div class="f"><label for="atype" data-i18n="f_atype"></label><select id="atype"><option value="hotel" data-i18n="at_hotel"></option><option value="airbnb" data-i18n="at_airbnb"></option><option value="guesthouse" data-i18n="at_guest"></option><option value="other" data-i18n="at_other"></option></select></div>
+      <div class="f"><label for="atype" data-i18n="f_atype"></label><select id="atype"><option value="airbnb" data-i18n="at_airbnb"></option><option value="guesthouse" data-i18n="at_guest"></option><option value="hotel" data-i18n="at_hotel"></option><option value="other" data-i18n="at_other"></option></select></div>
       <div class="f"><label for="aname" data-i18n="f_aname"></label><input id="aname" maxlength="100" required><p class="err" id="e-aname" role="alert"></p></div>
-      <div class="f"><label for="addr" data-i18n="f_addr"></label><textarea id="addr" maxlength="300" required></textarea><p class="note" data-i18n="f_addr_note"></p><p class="err" id="e-addr" role="alert"></p></div>
+      <div class="f"><label for="addr" data-i18n="f_addr_opt"></label><textarea id="addr" maxlength="300"></textarea><p class="note" data-i18n="f_addr_note"></p><p class="err" id="e-addr" role="alert"></p></div>
       <div class="f chk" id="osakaRow"><input type="checkbox" id="osaka"><label for="osaka" data-i18n="f_osaka"></label></div><p class="err" id="e-osaka" role="alert"></p>
       <div class="f chk" id="permitRow"><input type="checkbox" id="permit"><label for="permit" data-i18n="f_permit"></label></div><p class="err" id="e-permit" role="alert"></p>
       <div class="f"><label for="method" data-i18n="f_method"></label><select id="method"><option value="frontdesk" data-i18n="m_front"></option><option value="door" data-i18n="m_door"></option><option value="other" data-i18n="m_other"></option></select><p class="note" data-i18n="m_front_note"></p></div>
-      <div id="doorBox" class="hide">
-        <div class="f"><label for="dkey" data-i18n="f_key"></label><input id="dkey" maxlength="60" autocomplete="off"><p class="note" data-i18n="f_key_note"></p></div>
-        <div class="f"><label for="dplace" data-i18n="f_place"></label><input id="dplace" maxlength="150"><p class="err" id="e-dplace" role="alert"></p></div>
-        <div class="f"><label for="dnote" data-i18n="f_dnote"></label><textarea id="dnote" maxlength="300"></textarea></div>
-      </div>
       <div class="f"><label for="tw" data-i18n="tw_h"></label><select id="tw"></select><p class="note" id="twNote" role="status"></p><p class="note" id="twStatic"></p><p class="err" id="e-tw" role="alert"></p></div>
       </div>
       <div id="boxAlt" class="hide">
@@ -199,11 +194,11 @@ input[type=date],input[type=time]{-webkit-appearance:none;appearance:none;displa
 
     <div class="step" data-step="3">
       <h3 class="sh" id="sh3" tabindex="-1" data-i18n="st3"></h3>
-      <div class="f"><label for="name" data-i18n="f_name"></label><input id="name" autocomplete="name" maxlength="100" required><p class="err" id="e-name" role="alert"></p></div>
+      <div class="f"><label for="name" data-i18n="f_name_opt"></label><input id="name" autocomplete="name" maxlength="100"><p class="err" id="e-name" role="alert"></p></div>
       <p class="note" data-i18n="f_contact_note"></p>
-      <div class="f"><label for="wa" data-i18n="f_wa"></label><input id="wa" type="tel" autocomplete="tel" placeholder="+1 555 123 4567"><p class="err" id="e-wa" role="alert"></p></div>
-      <div class="f"><label for="line" data-i18n="f_line"></label><input id="line" maxlength="60" autocomplete="off"></div>
-      <div class="f"><label for="email" data-i18n="f_email"></label><input id="email" type="email" autocomplete="email" maxlength="200"><p class="err" id="e-email" role="alert"></p></div>
+      <div class="f"><label for="wa" data-i18n="f_wa_opt"></label><input id="wa" type="tel" autocomplete="tel" placeholder="+1 555 123 4567"><p class="err" id="e-wa" role="alert"></p></div>
+      <div class="f"><label for="line" data-i18n="f_line_opt"></label><input id="line" maxlength="60" autocomplete="off"></div>
+      <div class="f"><label for="email" data-i18n="f_email"></label><input id="email" type="email" autocomplete="email" maxlength="200" required><p class="err" id="e-email" role="alert"></p></div>
       <p class="err" id="e-contact" role="alert"></p>
       <div class="f"><label for="notes" data-i18n="f_notes"></label><textarea id="notes" maxlength="500"></textarea></div>
       <div class="hp" aria-hidden="true"><label>Leave this field empty<input id="hp" name="hp_trap" tabindex="-1" autocomplete="off" autocapitalize="off" spellcheck="false"></label></div>
@@ -226,6 +221,12 @@ input[type=date],input[type=time]{-webkit-appearance:none;appearance:none;displa
 </div></section>
 
 <section id="faq"><div class="wrap"><h2 data-i18n="faq_h"></h2><div id="faqList"></div></div></section>
+<section id="hosts" class="alt"><div class="wrap">
+  <h2 data-i18n="host_h"></h2>
+  <p data-i18n="host_p"></p>
+  <ul class="hl"><li data-i18n="host_1"></li><li data-i18n="host_2"></li><li data-i18n="host_3"></li><li data-i18n="host_4"></li></ul>
+  <a class="btn sec sm" id="hostWa" target="_blank" rel="noopener" data-i18n="host_cta"></a>
+</div></section>
 </main>
 
 <footer><div class="wrap">
@@ -247,7 +248,7 @@ const CONFIG = {
   endpoint: "https://script.google.com/macros/s/AKfycbwBZf3SXrmy4svMhqnxAVtv2wn81WgJxtM2TRtIlp8Bh5Flwh0QgrCanP47A5fjQFlJ/exec",   // Google Apps Script Web app URL (ends with /exec)
   firstBag: 5000, additionalBag: 2500, maxBags: 6, maxTravelers: 20,
   leadHours: 4,      // preferred time window must start this many hours after arrival
-  cutoffDays: 7,     // normal bookings close this many days before arrival (Japan time)
+  cutoffDays:1,     // normal bookings close this many days before arrival (Japan time)
   windowFee: 1500,   // per booking, not per bag
   windows: [["12:00","14:00"],["14:00","16:00"],["16:00","18:00"],["18:00","20:00"],["19:00","21:00"]]
 };
@@ -257,7 +258,20 @@ const i18n = {
 "en": {
 "nav_book": "Book Now",
 "hero_h": "Your Luggage Arrives Before You.",
-"hero_p": "Same-day luggage delivery from KIX to your accommodation in Osaka City. Hand over your bags at the airport and explore Osaka hands-free from the moment you land.",
+"hero_p": "Hours until check-in, and your stay can't hold your bags? Hand them to us at KIX. We deliver the same day to your Airbnb, guesthouse or unmanned stay in Osaka City, so you can explore hands-free from the moment you land.",
+"host_cta": "Message us on WhatsApp",
+"host_4": "A service you can simply mention in your guest messages.",
+"host_3": "You never have to receive or store any luggage yourself.",
+"host_2": "Gives guests an alternative when your property can't store luggage.",
+"host_1": "Solves the problem of guests carrying their bags around before check-in.",
+"host_p": "Guests arriving at KIX often have hours to go before check-in. If your property can't hold luggage, you can point them to this service.",
+"host_h": "For Airbnb hosts and accommodation owners",
+"bag_row": "Suitcases and bags",
+"f_addr_opt": "Destination address (optional)",
+"f_line_opt": "LINE ID (optional)",
+"f_wa_opt": "WhatsApp number (optional)",
+"f_name_opt": "Full name (optional)",
+"f_flight_opt": "Flight number (optional)",
 "cta": "Book Your Luggage Delivery",
 "trust1": "Registered Light Cargo Transport Operator",
 "trust2": "Same-day delivery from KIX to Osaka City",
@@ -265,19 +279,19 @@ const i18n = {
 "hero_price": "¥5,000 for the 1st bag, ¥2,500 for each additional bag (tax incl.). Delivery within Osaka City.",
 "hero_target": "Same-day delivery is arranged according to the confirmed schedule. Timing may vary with traffic, weather, flight delays, pickup conditions and accommodation access.",
 "why_h": "Why Choose Us",
-"w1_h": "Enjoy Osaka from the Moment You Arrive.",
-"w1_p": "No hotel stop first. Go straight to sightseeing.",
-"w2_h": "Flexible when plans aren't standard",
-"w2_p": "Hotels, guesthouses and private rentals in Osaka City are covered by standard pricing. Out-of-area destinations, station coin-locker ideas and direct handover are handled as individual inquiries and are never promised in advance.",
+"w1_h": "Spend your pre-check-in hours sightseeing.",
+"w1_p": "No dragging bags onto the train, no waiting for check-in. Even if your stay has no luggage storage, you can head straight out from the airport.",
+"w2_h": "Built for stays that can't hold your bags",
+"w2_p": "Airbnb, private rentals, unmanned stays and guesthouses often can't keep luggage before check-in. We deliver to them within Osaka City at the standard price. Hotels are welcome too. Out-of-area destinations, station coin-lockers and direct handover are individual inquiries and are never promised in advance.",
 "w3_h": "Clear prices, clear rules",
 "w3_p": "¥5,000 for the 1st bag, ¥2,500 for each additional bag, tax included. You can see the booking cutoff, the minimum conditions and what we can't carry before you send a request.",
 "how_h": "How It Works",
 "s1_h": "Submit your request",
-"s1_p": "Fill in the booking form. Standard requests are accepted up to 7 days before arrival.",
+"s1_p": "Fill in the booking form. Standard requests are accepted until the day before arrival.",
 "s2_h": "We review and confirm",
-"s2_p": "We check the operation and the minimum conditions. We normally tell you at least 5 days before arrival whether it is going ahead. Nothing is charged yet.",
+"s2_p": "We check the operation and the minimum conditions, then let you know whether it is going ahead. Nothing is charged yet.",
 "s3_h": "Meet at KIX",
-"s3_p": "Hand over your bags at the meeting point we give you after confirmation. Terminal 1: near the general vehicle drop-off lane on 1F. Terminal 2: near the parking and drop-off area in front of the arrival exit. We confirm the exact spot with you.",
+"s3_p": "Hand over your bags at KIX. Pickup location details will be provided after your booking is confirmed.",
 "s4_h": "Delivery",
 "s4_p": "We deliver to your accommodation in Osaka City, or carry out the handover we have agreed with you. Where available, we may send a photo or video when it is done.",
 "book_h": "Book Your Luggage Delivery",
@@ -288,7 +302,7 @@ const i18n = {
 "f_date": "Arrival date",
 "f_time": "Arrival time",
 "f_flight": "Flight number",
-"f_flight_note": "We check your terminal from your flight number and message you the meeting point beforehand. A flight number alone does not decide it.",
+"f_flight_note": "Optional. If you know it, we use your flight number to prepare for your arrival. Pickup location details will be provided after your booking is confirmed.",
 "f_qty": "Number of bags",
 "f_size": "Luggage by size",
 "choose": "Select…",
@@ -305,7 +319,7 @@ const i18n = {
 "at_guest": "Guesthouse",
 "f_aname": "Accommodation name",
 "f_addr": "Destination address",
-"f_osaka": "I confirm this address is within Osaka City.",
+"f_osaka": "I confirm my accommodation is within Osaka City.",
 "f_method": "Delivery method",
 "m_front": "Hotel Front Desk",
 "m_door": "Door / Designated Location",
@@ -313,7 +327,7 @@ const i18n = {
 "f_place": "Drop-off place",
 "f_dnote": "Notes for hand-over",
 "f_name": "Full name",
-"f_contact_note": "Please enter at least one way to reach you.",
+"f_contact_note": "Email is required. WhatsApp or LINE is optional, if you would like to chat there.",
 "f_wa": "WhatsApp number",
 "f_line": "LINE ID",
 "f_email": "Email address",
@@ -336,7 +350,7 @@ const i18n = {
 "e_agree": "Please check this box to continue.",
 "sum_h": "Booking summary",
 "min_h": "Minimum operation conditions",
-"min_p": "The operator combines requests. An operation can go ahead when the requests for it total 4 or more bags OR 3 or more travelers, so your own request doesn't need to reach that. We normally tell you at least 5 days before arrival whether it is going ahead. If the minimum isn't met, we may cancel with advance notice and no cancellation charge.",
+"min_p": "The operator combines requests. An operation can go ahead when the requests for it total 4 or more bags OR 3 or more travelers, so your own request doesn't need to reach that. We will let you know whether it is going ahead after reviewing your request. If the minimum isn't met, we may cancel with advance notice and no cancellation charge.",
 "pay_h": "Payment",
 "pay_p": "Nothing is charged now. After the operation is confirmed, you pay in cash (JPY), or through an online payment link if available.",
 "ok_h": "Booking request saved",
@@ -353,15 +367,15 @@ const i18n = {
 "q2": "Can you deliver to Airbnb?",
 "a2": "Yes, to Airbnb, private accommodation and guesthouses, with prior confirmation and subject to building rules.",
 "q3": "How does unattended delivery work?",
-"a3": "Delivery to a designated place depends on the accommodation's rules and a prior agreement with you. We may need accurate access information, such as a building PIN or lockbox code. Entry into a locked building or room is not guaranteed. If we can't get access, we will contact you and try to arrange another handover with you. A photo or video may be sent where available.",
+"a3": "Delivery to a designated place depends on the accommodation's rules and a prior agreement with you. If a building PIN or lockbox code is needed, we will ask you separately after your booking is confirmed. Entry into a locked building or room is not guaranteed. If we can't get access, we will contact you and try to arrange another handover with you. A photo or video may be sent where available.",
 "q4": "When will my luggage arrive?",
 "a4": "Same-day delivery from KIX is what this service is built for, and it is arranged according to the confirmed schedule. Timing depends on your flight, traffic, weather, pickup conditions and your accommodation, so we can't promise an exact arrival time.",
 "q5": "Is my booking confirmed immediately?",
-"a5": "No. A booking is a request. We review the operation and normally tell you at least 5 days before arrival whether it is going ahead.",
+"a5": "No. A booking is a request. We review the operation and let you know whether it is going ahead.",
 "q6": "What happens if the minimum is not reached?",
 "a6": "We contact you in advance and cancellation may be free of charge.",
-"q7": "Can I book within 7 days of arrival?",
-"a7": "Standard bookings close 7 days before arrival (Japan time). For shorter notice, send an individual inquiry through the form or message us on WhatsApp. Availability is not guaranteed.",
+"q7": "Until when can I book?",
+"a7": "Standard bookings are accepted until the day before arrival (Japan time). For a same-day arrival, send an individual inquiry through the form or message us on WhatsApp. Availability is not guaranteed.",
 "q8": "How much does it cost?",
 "a8": "¥5,000 for the 1st bag, ¥2,500 for each additional bag (tax included), up to 6 bags. Standard same-day delivery is included. An optional preferred two-hour window is +¥1,500 per booking. Custom arrangements are quoted individually.",
 "q9": "When do I pay?",
@@ -378,11 +392,11 @@ const i18n = {
 "ft_op": "Operated by Jline · Registered Light Cargo Transport Operator",
 "ft_route": "KIX (KIX) to Osaka City",
 "priv_h": "Privacy Policy",
-"priv_b": "We collect the details you enter only to arrange, deliver and support your luggage request.\nThey are saved in a private Google Sheets spreadsheet managed by the operator. We don't delete records automatically. Ask us if you want yours corrected or deleted.\nBuilding PINs and lockbox codes are saved in the same spreadsheet, so enter them only if needed.\nWe don't sell your data. This text is provisional and will be updated.",
+"priv_b": "We collect the details you enter only to arrange, deliver and support your luggage request.\nThey are saved in a private Google Sheets spreadsheet managed by the operator. We don't delete records automatically. Ask us if you want yours corrected or deleted.\nThis form does not ask for building PINs or lockbox codes. If one is needed for delivery, we will ask you separately after your booking is confirmed.\nWe don't sell your data. This text is provisional and will be updated.",
 "terms_h": "Terms of Service",
-"terms_b": "Operator: Jline. Registered light cargo transport operator.\nArea: Standard pricing applies to accommodation in Osaka City. Other destinations and custom arrangements are individual inquiries, quoted separately, with no guarantee.\nBooking: Standard requests close 7 days before arrival (Japan time). Shorter notice is handled as an individual inquiry. A request is not a confirmed booking.\nMinimum operation: 4 or more bags in total, or 3 or more travelers in total, across the requests for an operation. We normally tell you at least 5 days before arrival whether it is going ahead. If the minimum is not met we may cancel with advance notice and no cancellation charge.\nPrice: ¥5,000 for the 1st bag and ¥2,500 for each additional bag (tax included), up to 6 bags. Optional preferred two-hour window: +¥1,500 per booking, subject to confirmation.\nDelivery timing: Same-day delivery is our target, not a guarantee. It depends on your flight, our schedule, traffic, weather, pickup and accommodation conditions.\nBaggage: Maximum 160 cm (length + width + height) and 25 kg per bag. Oversized or overweight items need prior consultation. Please lock your suitcase. We cannot carry cash, passports or essential travel documents, jewelry or precious metals, laptops, cameras or sensitive electronics, fragile valuables such as glass bottles, hazardous items, or anything prohibited by law, transport conditions or insurance terms.\nUnattended delivery: Subject to accommodation rules and prior agreement. Entry into a locked building or room is not guaranteed. If access fails, we will contact you and try to arrange an agreed alternative.\nAccidents and damage: Handled under the applicable light cargo transport terms and the coverage and conditions of the insurance we hold.\nPayment: Collected only after the operation is confirmed: cash in yen, or an online payment link if available.\nThis text is provisional and will be updated.",
+"terms_b": "Operator: Jline. Registered light cargo transport operator.\nArea: Standard pricing applies to accommodation in Osaka City. Other destinations and custom arrangements are individual inquiries, quoted separately, with no guarantee.\nBooking: Standard requests are accepted until the day before arrival (Japan time). A same-day arrival is handled as an individual inquiry. A request is not a confirmed booking.\nMinimum operation: 4 or more bags in total, or 3 or more travelers in total, across the requests for an operation. We let you know whether it is going ahead after reviewing your request. If the minimum is not met we may cancel with advance notice and no cancellation charge.\nPrice: ¥5,000 for the 1st bag and ¥2,500 for each additional bag (tax included), up to 6 bags. Optional preferred two-hour window: +¥1,500 per booking, subject to confirmation.\nDelivery timing: Same-day delivery is our target, not a guarantee. It depends on your flight, our schedule, traffic, weather, pickup and accommodation conditions.\nBaggage: Maximum 160 cm (length + width + height) and 25 kg per bag. Oversized or overweight items need prior consultation. Please lock your suitcase. We cannot carry cash, passports or essential travel documents, jewelry or precious metals, laptops, cameras or sensitive electronics, fragile valuables such as glass bottles, hazardous items, or anything prohibited by law, transport conditions or insurance terms.\nUnattended delivery: Subject to accommodation rules and prior agreement. Entry into a locked building or room is not guaranteed. If access fails, we will contact you and try to arrange an agreed alternative.\nAccidents and damage: Handled under the applicable light cargo transport terms and the coverage and conditions of the insurance we hold.\nPayment: Collected only after the operation is confirmed: cash in yen, or an online payment link if available.\nThis text is provisional and will be updated.",
 "trans_h": "Transportation Information",
-"trans_b": "Business: Registered light cargo motor vehicle transport (black-plate vehicle).\nOperator: Jline.\nRoute: Kansai International Airport (KIX) to accommodations in Osaka City.\nMeeting point: Terminal 1, near the general vehicle drop-off lane on 1F. Terminal 2, the parking area in front of the arrival exit. We confirm the exact place in advance.\nOperator address / contact details: to be added by the operator.",
+"trans_b": "Business: Registered light cargo motor vehicle transport (black-plate vehicle).\nOperator: Jline.\nRoute: Kansai International Airport (KIX) to accommodations in Osaka City.\nPickup location: details will be provided after your booking is confirmed.\nOperator address / contact details: to be added by the operator.",
 "price_h": "Simple, transparent pricing",
 "u1": "bag",
 "un": "bags",
@@ -402,24 +416,24 @@ const i18n = {
 "szc_M": "56–70 cm",
 "szc_L": "71–85 cm",
 "szc_X": "over 85 cm",
-"f_size_note": "Choose how many bags of each size. We check sizes against the photos you send after booking. Depending on size, weight and number of bags, we may not be able to accept a request.",
+"f_size_note": "Choose the number of bags. We check size against the photos you send after booking. Depending on size, weight and number of bags, we may not be able to accept a request.",
 "consult_h": "Different plans? Ask us first.",
-"consult_p": "Out-of-area destinations, arrivals within 7 days, station coin-lockers and direct handover are individual inquiries. You can send one through this form, or message us on WhatsApp first. We can't promise to meet your request, but we'll gladly check what is possible.",
+"consult_p": "Out-of-area destinations, same-day arrivals, station coin-lockers and direct handover are individual inquiries. You can send one through this form, or message us on WhatsApp first. We can't promise to meet your request, but we'll gladly check what is possible.",
 "consult_btn": "Ask on WhatsApp",
-"near_p": "This date is very close. Same-day and day-before requests are checked individually, so please message us on WhatsApp first. We can't promise we'll be able to meet your request.",
+"near_p": "Same-day requests are checked individually, so please message us on WhatsApp first. We can't promise we'll be able to meet your request.",
 "f_time_note": "If your flight is delayed, just let us know on WhatsApp or LINE.",
-"f_addr_note": "This form is for addresses inside Osaka City. For anywhere else, please message us on WhatsApp first.",
+"f_addr_note": "Add what you know. We can also confirm the address with you after booking. This form is for Osaka City. For anywhere else, please message us on WhatsApp first.",
 "m_front_note": "Arriving before check-in? Many hotels will hold luggage at the front desk. If you have arranged this, tell us in the notes.",
 "ok_next_h": "Next step: send us photos of your bags",
-"ok_next_p": "Please send photos of your luggage, together with your reservation ID, on WhatsApp or LINE. After checking your flight and the minimum operation conditions, we will contact you with your terminal and exact meeting point.",
+"ok_next_p": "Please send photos of your luggage, together with your reservation ID, on WhatsApp or LINE. After checking your flight and the minimum operation conditions, we will contact you. Pickup location details will be provided after your booking is confirmed.",
 "ok_wa": "Send photos on WhatsApp",
 "q12": "Can you deliver outside Osaka City?",
 "a12": "Standard pricing covers accommodation in Osaka City. Other destinations, such as Kyoto, are individual inquiries with a separate price, subject to feasibility. Please send an inquiry or message us on WhatsApp first.",
-"how_note": "Standard requests close 7 days before arrival (Japan time). Within 7 days you can send an individual inquiry; availability is not guaranteed. A request is not a confirmed booking, and payment is collected only after confirmation.",
+"how_note": "Standard requests are accepted until the day before arrival (Japan time). A same-day arrival can be sent as an individual inquiry; availability is not guaranteed. A request is not a confirmed booking, and payment is collected only after confirmation.",
 "pr3": "Preferred 2-hour window (per booking)",
 "price_custom": "Custom arrangements and destinations outside Osaka City are quoted individually. Time windows are subject to operational confirmation.",
-"cutoff_p": "Standard bookings close 7 days before arrival (Japan time). For closer dates you can still send an inquiry.",
-"cutoff_hit": "This date is within 7 days, so the standard booking cutoff has passed. You can still send an individual inquiry. Availability is not guaranteed, and the price is confirmed individually. For a quicker reply, you can also message us on WhatsApp.",
+"cutoff_p": "Standard bookings are accepted until the day before arrival (Japan time). A same-day arrival can still be sent as an inquiry.",
+"cutoff_hit": "This date is today, so it is past the standard booking cutoff (the day before arrival). You can still send an individual inquiry. Availability is not guaranteed, and the price is confirmed individually. For a quicker reply, you can also message us on WhatsApp.",
 "svc_h": "What do you need?",
 "xn_h": "Notes (optional)",
 "xt_h": "Preferred time (optional)",
@@ -435,7 +449,7 @@ const i18n = {
 "dm_locker": "Station coin locker",
 "dm_direct_s": "Hand over at a place we agree on. Confirmed individually.",
 "dm_direct": "Meet and hand over directly",
-"dm_acc_s": "Hotel, Airbnb or guesthouse in Osaka City. The standard price applies.",
+"dm_acc_s": "Airbnb, guesthouse, unmanned stay or hotel in Osaka City. The standard price applies.",
 "dm_acc": "Deliver to my accommodation",
 "dm_h": "How should we deliver?",
 "svc_none": "Standard delivery to accommodation in Osaka City",
@@ -475,7 +489,20 @@ const i18n = {
 "ja": {
 "nav_book": "予約する",
 "hero_h": "あなたより先に、荷物が届く。",
-"hero_p": "KIXでお預けいただいた荷物を、大阪市内の宿泊先へ当日お届け。到着したその瞬間から、手ぶらで大阪を歩けます。",
+"hero_p": "チェックインまで時間があるのに、宿泊先で荷物を預かってもらえない。そんなときは、KIXでお預けください。大阪市内のAirbnb・民泊・ゲストハウス・無人の宿泊施設へ、当日お届けします。",
+"host_cta": "WhatsAppで問い合わせる",
+"host_4": "宿泊客へのご案内メッセージに、そのまま載せられるサービスです。",
+"host_3": "ホストの方が、荷物の受け取りや保管をする必要はありません。",
+"host_2": "荷物預かりに対応できない宿泊施設でも、宿泊客に代わりの手段をご案内できます。",
+"host_1": "宿泊客が、チェックイン前に荷物を持ち歩く問題を解消できます。",
+"host_p": "KIXに到着した旅行者が、チェックインまで荷物を持ち歩くことは少なくありません。荷物預かりに対応できない宿泊施設の場合は、このサービスを宿泊客にご案内いただけます。",
+"host_h": "Airbnbホスト・宿泊施設オーナーの皆さまへ",
+"bag_row": "スーツケース・荷物",
+"f_addr_opt": "届け先の住所(任意)",
+"f_line_opt": "LINE ID(任意)",
+"f_wa_opt": "WhatsApp番号(任意)",
+"f_name_opt": "お名前(任意)",
+"f_flight_opt": "便名(任意)",
 "cta": "荷物配送を予約する",
 "trust1": "貨物軽自動車運送事業 届出済",
 "trust2": "KIXから大阪市内へ当日お届け",
@@ -483,19 +510,19 @@ const i18n = {
 "hero_price": "1個目 ¥5,000、2個目以降は1個につき ¥2,500(税込)。大阪市内へお届けします。",
 "hero_target": "当日のお届けは、確定した運行予定に沿って手配します。交通・天候・フライトの遅延・お受け取り条件・宿泊先の状況により、時間が前後することがあります。",
 "why_h": "3つの特長",
-"w1_h": "到着したその足で、大阪観光へ",
-"w1_p": "ホテルに寄って荷物を置く必要はありません。空港から直接、観光をはじめられます。",
-"w2_h": "標準プラン以外も、まずはご相談ください",
-"w2_p": "大阪市内のホテル・ゲストハウス・民泊は、定額料金でご利用いただけます。市外へのお届け、駅のコインロッカーの活用、直接のお受け渡しは、個別のご相談として承ります。事前にお約束するものではありません。",
+"w1_h": "チェックインまでの時間を、観光に",
+"w1_p": "荷物を持ったまま電車に乗る必要も、チェックインを待つ必要もありません。荷物預かりのない宿泊先でも、空港からそのまま観光へ。",
+"w2_h": "荷物を預かれない宿泊先のために",
+"w2_p": "Airbnb・民泊・無人の宿泊施設・ゲストハウスは、チェックイン前の荷物預かりに対応していないことがあります。大阪市内のそうした宿泊先へ、定額料金でお届けします。ホテルもご利用いただけます。市外へのお届け、駅のコインロッカーの活用、直接のお受け渡しは、個別のご相談として承り、事前にお約束するものではありません。",
 "w3_h": "料金もルールも、はっきりと",
 "w3_p": "1個目 ¥5,000、2個目以降は1個につき ¥2,500(税込)です。ご依頼の前に、受付期限・最低催行条件・お預かりできないものをご確認いただけます。",
 "how_h": "ご利用の流れ",
 "s1_h": "リクエストを送信",
-"s1_p": "予約フォームに入力します。通常のご予約は、到着日の7日前まで受け付けます。",
+"s1_p": "予約フォームに入力します。通常のご予約は、到着日の前日まで受け付けています。",
 "s2_h": "内容を確認し、ご連絡",
-"s2_p": "運行と最低催行条件を確認します。催行できるかどうかは、原則、到着日の5日前までにご連絡します。この時点では、お支払いは発生しません。",
+"s2_p": "運行と最低催行条件を確認し、催行できるかどうかをご連絡します。この時点では、お支払いは発生しません。",
 "s3_h": "KIXで荷物をお預けください",
-"s3_p": "確定後にご案内する集合場所で、荷物をお預けください。第1ターミナルは1階の一般車乗降レーン付近、第2ターミナルは到着口前の駐車場・乗降エリア付近です。正確な場所は、確定後にご連絡します。",
+"s3_p": "KIXで荷物をお預けください。お預かり場所の詳細は、予約の確定後にご案内します。",
 "s4_h": "お届け",
 "s4_p": "大阪市内のご宿泊先へお届けします。確定した別の受け渡し方法がある場合は、その方法で対応します。完了後、可能な場合は写真または動画でご報告します。",
 "book_h": "荷物配送を予約する",
@@ -506,7 +533,7 @@ const i18n = {
 "f_date": "到着日",
 "f_time": "到着予定時刻",
 "f_flight": "便名",
-"f_flight_note": "便名をもとにターミナルを確認し、集合場所を事前にご連絡します。",
+"f_flight_note": "任意です。便名がわかれば、到着に合わせて準備します。お預かり場所の詳細は、予約の確定後にご案内します。",
 "f_qty": "荷物の個数",
 "f_size": "サイズ別の個数",
 "choose": "選択してください",
@@ -523,7 +550,7 @@ const i18n = {
 "at_guest": "ゲストハウス",
 "f_aname": "宿泊施設名",
 "f_addr": "届け先の住所",
-"f_osaka": "この住所が大阪市内であることを確認しました。",
+"f_osaka": "宿泊先が大阪市内であることを確認しました。",
 "f_method": "受け渡し方法",
 "m_front": "ホテルのフロント",
 "m_door": "玄関前・指定の場所",
@@ -531,7 +558,7 @@ const i18n = {
 "f_place": "置き場所",
 "f_dnote": "受け渡しに関する備考",
 "f_name": "お名前",
-"f_contact_note": "連絡先は、いずれか1つ以上ご入力ください。",
+"f_contact_note": "メールアドレスは必須です。WhatsAppやLINEでのやり取りをご希望の場合は、任意でご入力ください。",
 "f_wa": "WhatsApp番号",
 "f_line": "LINE ID",
 "f_email": "メールアドレス",
@@ -554,7 +581,7 @@ const i18n = {
 "e_agree": "チェックをお願いします。",
 "sum_h": "予約内容の確認",
 "min_h": "最低催行条件",
-"min_p": "運営者が、複数のリクエストをまとめて確認します。ひとつの運行にかかわるリクエスト全体で、荷物が合計4個以上、またはご利用者が合計3名以上になれば催行できます。お一人のリクエストで満たす必要はありません。催行できるかどうかは、原則、到着日の5日前までにご連絡します。条件に届かない場合は、事前のご連絡のうえ、キャンセル料なしで中止することがあります。",
+"min_p": "運営者が、複数のリクエストをまとめて確認します。ひとつの運行にかかわるリクエスト全体で、荷物が合計4個以上、またはご利用者が合計3名以上になれば催行できます。お一人のリクエストで満たす必要はありません。催行できるかどうかは、リクエストを確認のうえ、ご連絡します。条件に届かない場合は、事前のご連絡のうえ、キャンセル料なしで中止することがあります。",
 "pay_h": "お支払い",
 "pay_p": "この時点でお支払いは発生しません。運行が確定したあと、現地での現金(JPY)、または、ご利用できる場合はオンライン決済リンクでお支払いください。",
 "ok_h": "リクエストを受け付けました",
@@ -571,15 +598,15 @@ const i18n = {
 "q2": "Airbnbにも届けてもらえますか?",
 "a2": "はい。Airbnbなどの民泊やゲストハウスにも対応しています。事前の確認と、建物のルールが前提となります。",
 "q3": "置き配はどのように行いますか?",
-"a3": "指定の場所へのお届けは、宿泊先のルールと、事前のご相談・合意が前提です。建物の暗証番号やキーボックスの番号など、正確な入室情報が必要になる場合があります。施錠された建物や部屋への立ち入りは、お約束できません。入れない場合は、ご連絡のうえ、別の受け渡し方法をご相談します。可能な場合は、写真または動画でご報告します。",
+"a3": "指定の場所へのお届けは、宿泊先のルールと、事前のご相談・合意が前提です。建物やキーボックスの暗証番号が必要な場合は、予約の確定後に、別途ご連絡して確認します。施錠された建物や部屋への立ち入りは、お約束できません。入れない場合は、ご連絡のうえ、別の受け渡し方法をご相談します。可能な場合は、写真または動画でご報告します。",
 "q4": "荷物はいつ届きますか?",
 "a4": "KIXからの当日お届けが、このサービスの目的です。確定した運行予定に沿って手配します。お届け時刻は、フライト・交通・天候・お受け取り条件・宿泊先の状況によって前後するため、正確な到着時刻のお約束はできません。",
 "q5": "予約はすぐ確定しますか?",
-"a5": "いいえ。予約はリクエストです。運行を確認のうえ、催行できるかどうかを、原則、到着日の5日前までにご連絡します。",
+"a5": "いいえ。予約はリクエストです。運行を確認のうえ、催行できるかどうかをご連絡します。",
 "q6": "催行条件に届かない場合は?",
 "a6": "事前にご連絡します。その場合、無料でキャンセルとなることがあります。",
-"q7": "到着日まで7日以内でも予約できますか?",
-"a7": "通常のご予約は、到着日の7日前まで(日本時間)です。それより直前の場合は、フォームから個別のご相談を送るか、WhatsAppでご連絡ください。お受けできるとは限りません。",
+"q7": "いつまで予約できますか?",
+"a7": "通常のご予約は、到着日の前日まで(日本時間)受け付けています。当日のご到着は、個別のご相談として、フォームまたはWhatsAppからお送りください。お受けできるとは限りません。",
 "q8": "料金はいくらですか?",
 "a8": "1個目が¥5,000、2個目以降は1個につき¥2,500(税込)です。最大6個まで、標準の当日お届けは料金に含まれます。時間帯の指定(2時間枠)は、1予約につき+¥1,500です。個別のご相談は、別途お見積りです。",
 "q9": "支払いはいつですか?",
@@ -596,11 +623,11 @@ const i18n = {
 "ft_op": "運営:Jline・貨物軽自動車運送事業 届出済",
 "ft_route": "KIXから大阪市内へ",
 "priv_h": "プライバシーポリシー",
-"priv_b": "ご入力いただいた情報は、荷物のご依頼の手配・お届け・サポートの目的にのみ使用します。\n運営者が管理する非公開のGoogleスプレッドシートに保存します。記録を自動で削除することはありません。訂正・削除をご希望の場合は、ご連絡ください。\n建物の暗証番号やキーボックスの番号も同じスプレッドシートに保存されるため、必要な場合のみ入力してください。\n第三者に販売することはありません。この内容は暫定版で、今後更新されます。",
+"priv_b": "ご入力いただいた情報は、荷物のご依頼の手配・お届け・サポートの目的にのみ使用します。\n運営者が管理する非公開のGoogleスプレッドシートに保存します。記録を自動で削除することはありません。訂正・削除をご希望の場合は、ご連絡ください。\nこのフォームでは、建物の暗証番号やキーボックスの番号はお聞きしません。配送に必要な場合のみ、予約の確定後に別途ご連絡します。\n第三者に販売することはありません。この内容は暫定版で、今後更新されます。",
 "terms_h": "利用規約",
-"terms_b": "運営事業者:Jline(貨物軽自動車運送事業 届出済)\n対象エリア:定額料金は大阪市内の宿泊先が対象です。それ以外の行き先や特別な対応は、個別のご相談として別途お見積りし、お受けできるとは限りません。\nご予約:通常のご予約は、到着日の7日前まで(日本時間)です。それより直前のご依頼は、個別のご相談として扱います。リクエストは予約の確定ではありません。\n最低催行条件:ひとつの運行にかかわるリクエスト全体で、荷物が合計4個以上、またはご利用者が合計3名以上。催行できるかどうかは、原則、到着日の5日前までにご連絡します。条件に届かない場合は、事前のご連絡のうえ、キャンセル料なしで中止することがあります。\n料金:1個目 ¥5,000、2個目以降は1個につき ¥2,500(税込)、最大6個まで。時間帯の指定(2時間枠)は、1予約につき+¥1,500で、運行の確認が前提です。\nお届け時間:当日中のお届けは目標であり、お約束するものではありません。フライト、運行スケジュール、交通、天候、お預かりや宿泊先の状況によって変わります。\n荷物:1個あたり3辺の合計160cmまで、重さ25kgまで。超えるものは事前のご相談が必要です。スーツケースの鍵をおかけください。現金、パスポートなどの重要な渡航書類、貴金属、PC、カメラなどの精密機器、ガラス瓶などの壊れやすい貴重品、危険物、法令・運送条件・保険の条件で禁止されているものは、お預かりできません。\n置き配:宿泊先のルールと事前の合意が前提です。施錠された建物や部屋への立ち入りはお約束できません。入れない場合は、ご連絡のうえ、合意できる別の方法を相談します。\n事故・破損:適用される貨物軽自動車運送事業の約款、および加入している保険の補償範囲・条件に従います。\nお支払い:運行の確定後に、現地での現金(JPY)、または、ご利用できる場合はオンライン決済リンクでお支払いください。\n本規約は暫定版で、今後更新されます。",
+"terms_b": "運営事業者:Jline(貨物軽自動車運送事業 届出済)\n対象エリア:定額料金は大阪市内の宿泊先が対象です。それ以外の行き先や特別な対応は、個別のご相談として別途お見積りし、お受けできるとは限りません。\nご予約:通常のご予約は、到着日の前日まで(日本時間)です。当日のご到着は、個別のご相談として扱います。リクエストは予約の確定ではありません。\n最低催行条件:ひとつの運行にかかわるリクエスト全体で、荷物が合計4個以上、またはご利用者が合計3名以上。催行できるかどうかは、リクエストを確認のうえ、ご連絡します。条件に届かない場合は、事前のご連絡のうえ、キャンセル料なしで中止することがあります。\n料金:1個目 ¥5,000、2個目以降は1個につき ¥2,500(税込)、最大6個まで。時間帯の指定(2時間枠)は、1予約につき+¥1,500で、運行の確認が前提です。\nお届け時間:当日中のお届けは目標であり、お約束するものではありません。フライト、運行スケジュール、交通、天候、お預かりや宿泊先の状況によって変わります。\n荷物:1個あたり3辺の合計160cmまで、重さ25kgまで。超えるものは事前のご相談が必要です。スーツケースの鍵をおかけください。現金、パスポートなどの重要な渡航書類、貴金属、PC、カメラなどの精密機器、ガラス瓶などの壊れやすい貴重品、危険物、法令・運送条件・保険の条件で禁止されているものは、お預かりできません。\n置き配:宿泊先のルールと事前の合意が前提です。施錠された建物や部屋への立ち入りはお約束できません。入れない場合は、ご連絡のうえ、合意できる別の方法を相談します。\n事故・破損:適用される貨物軽自動車運送事業の約款、および加入している保険の補償範囲・条件に従います。\nお支払い:運行の確定後に、現地での現金(JPY)、または、ご利用できる場合はオンライン決済リンクでお支払いください。\n本規約は暫定版で、今後更新されます。",
 "trans_h": "運送情報",
-"trans_b": "事業:貨物軽自動車運送事業 届出済(黒ナンバー車両)\n運営:Jline\n区間:関西国際空港(KIX)から大阪市内の宿泊施設\n集合場所:第1ターミナルは1階の一般車乗降レーン付近、第2ターミナルは到着口前の駐車場エリア。正確な場所は事前に確認してご連絡します。\n事業者の所在地・連絡先:運営者が追記してください。",
+"trans_b": "事業:貨物軽自動車運送事業 届出済(黒ナンバー車両)\n運営:Jline\n区間:関西国際空港(KIX)から大阪市内の宿泊施設\nお預かり場所:詳細は、予約の確定後にご案内します。\n事業者の所在地・連絡先:運営者が追記してください。",
 "price_h": "わかりやすい料金",
 "u1": "個",
 "un": "個",
@@ -620,24 +647,24 @@ const i18n = {
 "szc_M": "56〜70cm",
 "szc_L": "71〜85cm",
 "szc_X": "85cm超",
-"f_size_note": "サイズごとに個数を選んでください。予約後にお送りいただく写真で、サイズを確認します。サイズ・重量・個数によっては、お受けできない場合があります。",
+"f_size_note": "荷物の個数を選んでください。サイズは、予約後にお送りいただく写真で確認します。サイズ・重量・個数によっては、お受けできない場合があります。",
 "consult_h": "通常のプラン以外をご希望ですか?",
-"consult_p": "大阪市外へのお届け、到着日まで7日以内のご依頼、駅のコインロッカー、直接のお受け渡しは、個別のご相談となります。このフォームから送るか、先にWhatsAppでご相談ください。ご希望に添えるかどうかはお約束できませんが、できる限り確認いたします。",
+"consult_p": "大阪市外へのお届け、当日のご到着、駅のコインロッカー、直接のお受け渡しは、個別のご相談として承ります。このフォームから送信いただくか、先にWhatsAppでご連絡ください。ご希望に添えるとは限りませんが、できることを確認します。",
 "consult_btn": "WhatsAppで相談する",
-"near_p": "日付が直近です。当日・前日のご依頼は個別に確認しますので、先にWhatsAppでご相談ください。ご希望に添えるかどうかはお約束できません。",
+"near_p": "当日のご依頼は、個別に確認します。先にWhatsAppでご連絡ください。ご希望に添えない場合もあります。",
 "f_time_note": "フライトが遅れた場合は、WhatsAppまたはLINEでお知らせください。",
-"f_addr_note": "このフォームは大阪市内の住所向けです。それ以外のエリアは、先にWhatsAppでご相談ください。",
+"f_addr_note": "わかる範囲で入力してください。住所は予約後にあらためて確認することもできます。このフォームは大阪市内が対象です。市外の場合は、先にWhatsAppでご連絡ください。",
 "m_front_note": "チェックインより前に到着しますか?多くのホテルでは、フロントで荷物を預かってもらえます。手配済みの場合は、備考にご記入ください。",
 "ok_next_h": "次のステップ:荷物の写真をお送りください",
-"ok_next_p": "予約IDを添えて、荷物の写真をWhatsAppまたはLINEでお送りください。便名と最低催行条件を確認のうえ、ターミナルと正確な集合場所をご連絡します。",
+"ok_next_p": "予約IDを添えて、荷物の写真をWhatsAppまたはLINEでお送りください。便名と最低催行条件を確認のうえ、ご連絡します。お預かり場所の詳細は、予約の確定後にご案内します。",
 "ok_wa": "WhatsAppで写真を送る",
 "q12": "大阪市外にも届けてもらえますか?",
 "a12": "定額料金は、大阪市内の宿泊先が対象です。京都など、それ以外の行き先は、別料金の個別のご相談となり、対応できるかどうかを確認します。フォームから送るか、先にWhatsAppでご相談ください。",
-"how_note": "通常のご予約は、到着日の7日前まで(日本時間)受け付けます。7日以内のご依頼は、個別のご相談として承りますが、お受けできるとは限りません。リクエストは予約の確定ではなく、お支払いは確定後にいただきます。",
+"how_note": "通常のご予約は、到着日の前日まで(日本時間)です。当日のご到着は、個別のご相談として送信できます。お受けできるとは限りません。リクエストは予約の確定ではなく、お支払いは確定後です。",
 "pr3": "お届け時間帯の指定(1予約につき)",
 "price_custom": "個別のご相談(大阪市外・特別な受け渡しなど)は、別途お見積りとなります。時間帯の指定は、運行の確認が前提です。",
-"cutoff_p": "通常のご予約は、到着日の7日前まで(日本時間)受け付けます。それより直前の日付でも、個別のご相談を送れます。",
-"cutoff_hit": "この日付は7日以内のため、通常のご予約の受付期限を過ぎています。個別のご相談としてなら送信できます。お受けできるとは限らず、料金は個別にご案内します。お急ぎの場合は、WhatsAppでもご相談ください。",
+"cutoff_p": "通常のご予約は、到着日の前日まで(日本時間)です。当日のご到着は、個別のご相談として送信できます。",
+"cutoff_hit": "この日付は当日のため、通常のご予約の受付期限(前日まで)を過ぎています。個別のご相談としてお送りいただけます。お受けできるとは限らず、料金は個別にご案内します。お急ぎの場合は、WhatsAppでもご連絡ください。",
 "svc_h": "ご希望の内容",
 "xn_h": "補足(任意)",
 "xt_h": "希望の時間(任意)",
@@ -653,7 +680,7 @@ const i18n = {
 "dm_locker": "駅のコインロッカー",
 "dm_direct_s": "ご相談のうえ決めた場所でお渡しします。個別にご案内します。",
 "dm_direct": "直接お渡し",
-"dm_acc_s": "大阪市内のホテル・民泊・ゲストハウス。標準料金が適用されます。",
+"dm_acc_s": "大阪市内のAirbnb・民泊・ゲストハウス・無人の宿泊施設・ホテル。標準料金が適用されます。",
 "dm_acc": "宿泊先へお届け",
 "dm_h": "どのようにお届けしますか?",
 "svc_none": "大阪市内の宿泊先へお届け(標準)",
@@ -693,7 +720,20 @@ const i18n = {
 "ko": {
 "nav_book": "예약하기",
 "hero_h": "짐이 당신보다 먼저 도착합니다.",
-"hero_p": "KIX에서 맡기신 짐을 오사카시 내 숙소로 당일 배송합니다. 도착하는 순간부터 가볍게 오사카를 즐기세요.",
+"hero_p": "체크인까지 시간이 남았는데 숙소에서 짐을 맡아 주지 않나요? KIX에서 짐을 맡기세요. 오사카시 내 에어비앤비·민박·게스트하우스·무인 숙소로 당일 배송해 드립니다.",
+"host_cta": "WhatsApp으로 문의하기",
+"host_4": "숙박객 안내 메시지에 그대로 넣어 소개할 수 있는 서비스입니다.",
+"host_3": "호스트가 직접 짐을 받거나 보관할 필요가 없습니다.",
+"host_2": "짐 보관이 어려운 숙소도 숙박객에게 대안을 안내할 수 있습니다.",
+"host_1": "숙박객이 체크인 전에 짐을 들고 다니는 불편을 덜 수 있습니다.",
+"host_p": "KIX에 도착한 여행자가 체크인 때까지 짐을 들고 다니는 경우가 많습니다. 짐 보관이 어려운 숙소라면 이 서비스를 숙박객에게 안내해 주세요.",
+"host_h": "에어비앤비 호스트·숙소 운영자 분들께",
+"bag_row": "캐리어·짐",
+"f_addr_opt": "배송지 주소(선택)",
+"f_line_opt": "LINE ID(선택)",
+"f_wa_opt": "WhatsApp 번호(선택)",
+"f_name_opt": "성명(선택)",
+"f_flight_opt": "항공편명(선택)",
 "cta": "짐 배송 예약하기",
 "trust1": "경형 화물 운송사업 신고 완료",
 "trust2": "KIX에서 오사카시 내 당일 배송",
@@ -701,19 +741,19 @@ const i18n = {
 "hero_price": "첫 번째 가방 ¥5,000, 추가 가방 개당 ¥2,500(세금 포함). 오사카시 내로 배송합니다.",
 "hero_target": "당일 배송은 확정된 운행 일정에 따라 준비합니다. 교통·날씨·항공편 지연·인수 조건·숙소 상황에 따라 시간이 달라질 수 있습니다.",
 "why_h": "선택해야 하는 이유",
-"w1_h": "도착하는 순간부터 오사카 여행 시작",
-"w1_p": "호텔에 먼저 들를 필요 없이 바로 관광을 시작하세요.",
-"w2_h": "표준 이용 외에도 먼저 문의해 주세요",
-"w2_p": "오사카시 내 호텔·게스트하우스·민박은 정액 요금으로 이용하실 수 있습니다. 시 외곽 배송, 역 코인로커 활용, 직접 전달은 개별 문의로 접수하며 사전에 약속드리지는 않습니다.",
+"w1_h": "체크인 전까지의 시간을 관광에",
+"w1_p": "짐을 들고 전철을 탈 필요도, 체크인을 기다릴 필요도 없습니다. 짐 보관이 안 되는 숙소여도 공항에서 바로 관광을 시작하세요.",
+"w2_h": "짐을 맡아 주지 않는 숙소를 위해",
+"w2_p": "에어비앤비·민박·무인 숙소·게스트하우스는 체크인 전 짐 보관이 어려운 경우가 있습니다. 오사카시 내 이런 숙소로 정액 요금으로 배송합니다. 호텔도 이용하실 수 있습니다. 시 외곽 배송, 역 코인로커 활용, 직접 전달은 개별 문의로 접수하며 사전에 약속드리지는 않습니다.",
 "w3_h": "요금도 규칙도 명확하게",
 "w3_p": "첫 번째 가방 ¥5,000, 추가 가방은 개당 ¥2,500(세금 포함)입니다. 요청하기 전에 접수 마감, 최소 진행 조건, 운송할 수 없는 물품을 확인하실 수 있습니다.",
 "how_h": "이용 방법",
 "s1_h": "요청 보내기",
-"s1_p": "예약 양식을 작성하세요. 일반 예약은 도착일 7일 전까지 접수합니다.",
+"s1_p": "예약 양식을 작성합니다. 일반 예약은 도착일 전날까지 접수합니다.",
 "s2_h": "확인 후 안내",
-"s2_p": "운행과 최소 진행 조건을 확인합니다. 진행 여부는 원칙적으로 도착일 5일 전까지 알려 드립니다. 이 시점에는 결제되지 않습니다.",
+"s2_p": "운행과 최소 진행 조건을 확인한 뒤 진행 여부를 알려 드립니다. 이 시점에는 결제되지 않습니다.",
 "s3_h": "KIX에서 짐 맡기기",
-"s3_p": "확정 후 안내해 드리는 집합 장소에서 짐을 맡기세요. 제1터미널: 1층 일반 차량 승하차 레인 부근. 제2터미널: 도착 출구 앞 주차장·승하차 구역 부근. 정확한 장소는 확정 후 연락드립니다.",
+"s3_p": "KIX에서 짐을 맡겨 주세요. 인수 장소의 자세한 내용은 예약이 확정된 후 안내해 드립니다.",
 "s4_h": "배송",
 "s4_p": "오사카시 내 숙소로 배송합니다. 별도로 확정된 전달 방법이 있으면 그 방법으로 진행합니다. 가능한 경우 완료 후 사진 또는 영상을 보내 드립니다.",
 "book_h": "짐 배송 예약하기",
@@ -724,7 +764,7 @@ const i18n = {
 "f_date": "도착일",
 "f_time": "도착 예정 시간",
 "f_flight": "항공편명",
-"f_flight_note": "항공편명으로 터미널을 확인한 뒤, 집합 장소를 미리 안내해 드립니다.",
+"f_flight_note": "선택 사항입니다. 항공편명을 알려 주시면 도착에 맞춰 준비합니다. 인수 장소의 자세한 내용은 예약이 확정된 후 안내해 드립니다.",
 "f_qty": "가방 개수",
 "f_size": "크기별 가방 수",
 "choose": "선택하세요",
@@ -741,7 +781,7 @@ const i18n = {
 "at_guest": "게스트하우스",
 "f_aname": "숙소 이름",
 "f_addr": "배송지 주소",
-"f_osaka": "이 주소가 오사카시 내임을 확인했습니다.",
+"f_osaka": "숙소가 오사카시 내임을 확인했습니다.",
 "f_method": "전달 방법",
 "m_front": "호텔 프런트",
 "m_door": "문 앞 / 지정 장소",
@@ -749,7 +789,7 @@ const i18n = {
 "f_place": "두는 장소",
 "f_dnote": "전달 시 참고 사항",
 "f_name": "성명",
-"f_contact_note": "연락 수단을 하나 이상 입력해 주세요.",
+"f_contact_note": "이메일 주소는 필수입니다. WhatsApp이나 LINE으로 연락받기를 원하시면 선택 사항으로 입력해 주세요.",
 "f_wa": "WhatsApp 번호",
 "f_line": "LINE ID",
 "f_email": "이메일 주소",
@@ -772,7 +812,7 @@ const i18n = {
 "e_agree": "체크해 주세요.",
 "sum_h": "예약 내용 확인",
 "min_h": "최소 진행 조건",
-"min_p": "운영자가 여러 요청을 합산해 확인합니다. 하나의 운행에 해당하는 요청 전체에서 가방 합계 4개 이상 또는 이용자 합계 3명 이상이면 진행할 수 있으며, 한 분의 요청만으로 충족할 필요는 없습니다. 진행 여부는 원칙적으로 도착일 5일 전까지 알려 드립니다. 조건에 미달하면 사전 연락 후 취소 수수료 없이 중지될 수 있습니다.",
+"min_p": "운영자가 여러 요청을 합산해 확인합니다. 하나의 운행에 해당하는 요청 전체에서 가방 합계 4개 이상 또는 이용자 합계 3명 이상이면 진행할 수 있으며, 한 분의 요청만으로 충족할 필요는 없습니다. 진행 여부는 요청을 확인한 뒤 알려 드립니다. 조건에 미달하면 사전 연락 후 취소 수수료 없이 중지될 수 있습니다.",
 "pay_h": "결제",
 "pay_p": "이 단계에서는 결제되지 않습니다. 진행이 확정된 뒤 현지에서 현금(JPY)으로 지불하거나, 이용 가능한 경우 온라인 결제 링크로 지불합니다.",
 "ok_h": "예약 요청이 접수되었습니다",
@@ -789,15 +829,15 @@ const i18n = {
 "q2": "에어비앤비로도 배송되나요?",
 "a2": "네. 에어비앤비, 민박, 게스트하우스로 배송하며 사전 확인과 건물 규정이 전제입니다.",
 "q3": "문 앞 배송은 어떻게 이루어지나요?",
-"a3": "지정 장소로의 배송은 숙소 규정과 사전 협의·합의가 전제입니다. 건물 비밀번호나 키박스 번호 등 정확한 출입 정보가 필요할 수 있습니다. 잠긴 건물이나 객실 출입은 보장하지 않습니다. 들어갈 수 없는 경우 연락드리고 다른 전달 방법을 협의합니다. 가능한 경우 사진 또는 영상으로 알려 드립니다.",
+"a3": "지정 장소로의 배송은 숙소 규정과 사전 협의·합의가 전제입니다. 건물 비밀번호나 키박스 번호가 필요한 경우, 예약 확정 후 별도로 연락드려 확인합니다. 잠긴 건물이나 객실 출입은 보장하지 않습니다. 들어갈 수 없는 경우 연락드리고 다른 전달 방법을 협의합니다. 가능한 경우 사진 또는 영상으로 알려 드립니다.",
 "q4": "짐은 언제 도착하나요?",
 "a4": "KIX에서의 당일 배송이 이 서비스의 목적이며, 확정된 운행 일정에 따라 준비합니다. 배송 시각은 항공편·교통·날씨·인수 조건·숙소 상황에 따라 달라질 수 있어 정확한 도착 시각은 약속드리기 어렵습니다.",
 "q5": "예약이 바로 확정되나요?",
-"a5": "아니요. 예약은 요청입니다. 운행을 확인한 뒤 진행 여부를 원칙적으로 도착일 5일 전까지 알려 드립니다.",
+"a5": "아니요. 예약은 요청입니다. 운행을 확인한 뒤 진행 여부를 알려 드립니다.",
 "q6": "최소 조건을 채우지 못하면 어떻게 되나요?",
 "a6": "사전에 연락드리며 무료로 취소될 수 있습니다.",
-"q7": "도착일 7일 이내에도 예약할 수 있나요?",
-"a7": "일반 예약은 도착일 7일 전까지(일본 시간)입니다. 그보다 임박한 경우 양식으로 개별 문의를 보내시거나 WhatsApp으로 연락해 주세요. 수락을 보장하지는 않습니다.",
+"q7": "언제까지 예약할 수 있나요?",
+"a7": "일반 예약은 도착일 전날까지(일본 시간) 접수합니다. 당일 도착은 개별 문의로 양식 또는 WhatsApp으로 보내 주세요. 수락을 보장하지는 않습니다.",
 "q8": "요금은 얼마인가요?",
 "a8": "첫 번째 가방 ¥5,000, 추가 가방 개당 ¥2,500(세금 포함), 최대 6개입니다. 표준 당일 배송이 포함됩니다. 희망 시간대(2시간 단위) 지정은 예약 1건당 +¥1,500입니다. 개별 문의는 별도 견적입니다.",
 "q9": "결제는 언제 하나요?",
@@ -814,11 +854,11 @@ const i18n = {
 "ft_op": "운영: Jline · 경형 화물 운송사업 신고 완료",
 "ft_route": "KIX에서 오사카시 내로",
 "priv_h": "개인정보 처리방침",
-"priv_b": "입력하신 정보는 짐 요청의 준비·배송·지원 목적으로만 사용합니다.\n운영자가 관리하는 비공개 Google 스프레드시트에 저장되며, 기록은 자동으로 삭제되지 않습니다. 정정이나 삭제를 원하시면 문의해 주세요.\n건물 비밀번호와 키박스 번호도 같은 스프레드시트에 저장되므로 필요한 경우에만 입력하세요.\n데이터를 판매하지 않습니다. 이 문구는 임시본이며 앞으로 갱신됩니다.",
+"priv_b": "입력하신 정보는 짐 요청의 준비·배송·지원 목적으로만 사용합니다.\n운영자가 관리하는 비공개 Google 스프레드시트에 저장되며, 기록은 자동으로 삭제되지 않습니다. 정정이나 삭제를 원하시면 문의해 주세요.\n이 양식에서는 건물 비밀번호나 키박스 번호를 묻지 않습니다. 배송에 필요한 경우에만 예약 확정 후 별도로 연락드립니다.\n데이터를 판매하지 않습니다. 이 문구는 임시본이며 앞으로 갱신됩니다.",
 "terms_h": "이용 약관",
-"terms_b": "운영사: Jline (일본 경화물 운송사업 신고 완료).\n지역: 정액 요금은 오사카시 내 숙소가 대상입니다. 그 밖의 목적지와 특별한 대응은 개별 문의로 별도 견적하며 수락을 보장하지 않습니다.\n예약: 일반 예약은 도착일 7일 전까지(일본 시간) 접수합니다. 그보다 임박한 요청은 개별 문의로 처리합니다. 요청은 예약 확정이 아닙니다.\n최소 진행 조건: 하나의 운행에 해당하는 요청 전체에서 가방 합계 4개 이상 또는 이용자 합계 3명 이상. 진행 여부는 원칙적으로 도착일 5일 전까지 알려 드립니다. 조건에 미달하면 사전 연락 후 취소 수수료 없이 중지될 수 있습니다.\n요금: 첫 번째 가방 ¥5,000, 추가 가방 개당 ¥2,500(세금 포함), 최대 6개. 희망 시간대(2시간 단위) 지정은 예약 1건당 +¥1,500이며 운영 확인이 전제입니다.\n배송 시간: 당일 배송은 목표이며 보장이 아닙니다. 항공편, 운행 일정, 교통, 날씨, 수령 및 숙소 상황에 따라 달라집니다.\n짐: 가방 1개당 세 변의 합 160cm 이내, 무게 25kg 이내. 초과 시 사전 문의가 필요합니다. 캐리어를 잠가 주세요. 현금, 여권 등 필수 여행 서류, 귀금속, 노트북, 카메라 등 정밀 전자기기, 유리병 등 깨지기 쉬운 귀중품, 위험물, 법령·운송 조건·보험 조건상 금지된 물품은 운송할 수 없습니다.\n무인 전달: 숙소 규정과 사전 합의가 전제입니다. 잠긴 건물이나 객실 출입은 보장하지 않습니다. 들어갈 수 없는 경우 연락드리고 합의 가능한 다른 방법을 협의합니다.\n사고·파손: 적용되는 경화물 운송 약관과 가입한 보험의 보상 범위·조건에 따릅니다.\n결제: 진행이 확정된 뒤 현지 현금(JPY) 또는 이용 가능한 경우 온라인 결제 링크로 지불합니다.\n본 약관은 임시본이며 앞으로 갱신됩니다.",
+"terms_b": "운영사: Jline (일본 경화물 운송사업 신고 완료).\n지역: 정액 요금은 오사카시 내 숙소가 대상입니다. 그 밖의 목적지와 특별한 대응은 개별 문의로 별도 견적하며 수락을 보장하지 않습니다.\n예약: 일반 예약은 도착일 전날까지(일본 시간) 접수합니다. 당일 도착은 개별 문의로 처리합니다. 요청은 예약 확정이 아닙니다.\n최소 진행 조건: 하나의 운행에 해당하는 요청 전체에서 가방 합계 4개 이상 또는 이용자 합계 3명 이상. 진행 여부는 요청을 확인한 뒤 알려 드립니다. 조건에 미달하면 사전 연락 후 취소 수수료 없이 중지될 수 있습니다.\n요금: 첫 번째 가방 ¥5,000, 추가 가방 개당 ¥2,500(세금 포함), 최대 6개. 희망 시간대(2시간 단위) 지정은 예약 1건당 +¥1,500이며 운영 확인이 전제입니다.\n배송 시간: 당일 배송은 목표이며 보장이 아닙니다. 항공편, 운행 일정, 교통, 날씨, 수령 및 숙소 상황에 따라 달라집니다.\n짐: 가방 1개당 세 변의 합 160cm 이내, 무게 25kg 이내. 초과 시 사전 문의가 필요합니다. 캐리어를 잠가 주세요. 현금, 여권 등 필수 여행 서류, 귀금속, 노트북, 카메라 등 정밀 전자기기, 유리병 등 깨지기 쉬운 귀중품, 위험물, 법령·운송 조건·보험 조건상 금지된 물품은 운송할 수 없습니다.\n무인 전달: 숙소 규정과 사전 합의가 전제입니다. 잠긴 건물이나 객실 출입은 보장하지 않습니다. 들어갈 수 없는 경우 연락드리고 합의 가능한 다른 방법을 협의합니다.\n사고·파손: 적용되는 경화물 운송 약관과 가입한 보험의 보상 범위·조건에 따릅니다.\n결제: 진행이 확정된 뒤 현지 현금(JPY) 또는 이용 가능한 경우 온라인 결제 링크로 지불합니다.\n본 약관은 임시본이며 앞으로 갱신됩니다.",
 "trans_h": "운송 정보",
-"trans_b": "사업: 등록된 경화물 자동차 운송(검정 번호판 차량).\n운영: Jline.\n구간: 간사이 국제공항(KIX)에서 오사카시 내 숙소.\n집합 장소: 제1터미널은 1층 일반 차량 승하차 레인 부근, 제2터미널은 도착 출구 앞 주차장 구역. 정확한 장소는 사전에 확인해 연락드립니다.\n사업자 주소·연락처: 운영자가 추가 예정.",
+"trans_b": "사업: 등록된 경화물 자동차 운송(검정 번호판 차량).\n운영: Jline.\n구간: 간사이 국제공항(KIX)에서 오사카시 내 숙소.\n인수 장소: 자세한 내용은 예약이 확정된 후 안내해 드립니다.\n사업자 주소·연락처: 운영자가 추가 예정.",
 "price_h": "간단하고 투명한 요금",
 "u1": "개",
 "un": "개",
@@ -838,24 +878,24 @@ const i18n = {
 "szc_M": "56~70cm",
 "szc_L": "71~85cm",
 "szc_X": "85cm 초과",
-"f_size_note": "크기별로 가방 수를 선택해 주세요. 예약 후 보내 주시는 사진으로 크기를 확인합니다. 크기·무게·개수에 따라 요청을 받지 못할 수 있습니다.",
+"f_size_note": "가방 개수를 선택해 주세요. 크기는 예약 후 보내 주시는 사진으로 확인합니다. 크기·무게·개수에 따라 요청을 받지 못할 수 있습니다.",
 "consult_h": "일반 이용 외의 계획이신가요?",
-"consult_p": "오사카시 밖 배송, 도착일 7일 이내 요청, 역 코인로커, 직접 전달은 개별 문의로 접수합니다. 이 양식으로 보내시거나 먼저 WhatsApp으로 문의해 주세요. 요청에 맞춰 드릴 수 있을지는 약속드릴 수 없지만, 가능한 방법을 확인해 보겠습니다.",
+"consult_p": "오사카시 밖 배송, 당일 도착, 역 코인로커, 직접 전달은 개별 문의로 접수합니다. 이 양식으로 보내시거나 먼저 WhatsApp으로 연락해 주세요. 요청에 맞출 수 있다고 약속드리기는 어렵지만, 가능한 방법을 기꺼이 확인하겠습니다.",
 "consult_btn": "WhatsApp으로 문의하기",
-"near_p": "날짜가 임박했습니다. 당일·전날 요청은 개별적으로 확인하므로 먼저 WhatsApp으로 문의해 주세요. 요청에 맞춰 드릴 수 있을지는 약속드릴 수 없습니다.",
+"near_p": "당일 요청은 개별 확인합니다. 먼저 WhatsApp으로 연락해 주세요. 요청에 맞추지 못할 수도 있습니다.",
 "f_time_note": "항공편이 지연되면 WhatsApp이나 LINE으로 알려 주세요.",
-"f_addr_note": "이 양식은 오사카시 내 주소용입니다. 그 외 지역은 먼저 WhatsApp으로 문의해 주세요.",
+"f_addr_note": "아는 범위에서 입력해 주세요. 주소는 예약 후에 다시 확인할 수도 있습니다. 이 양식은 오사카시 내가 대상입니다. 그 밖의 지역은 먼저 WhatsApp으로 연락해 주세요.",
 "m_front_note": "체크인 전에 도착하시나요? 많은 호텔이 프런트에서 짐을 보관해 줍니다. 이미 요청해 두셨다면 메모에 적어 주세요.",
 "ok_next_h": "다음 단계: 짐 사진을 보내 주세요",
-"ok_next_p": "예약 ID와 함께 짐 사진을 WhatsApp 또는 LINE으로 보내 주세요. 항공편과 최소 진행 조건을 확인한 뒤, 터미널과 정확한 집합 장소를 연락드립니다.",
+"ok_next_p": "예약 ID와 함께 짐 사진을 WhatsApp 또는 LINE으로 보내 주세요. 항공편과 최소 진행 조건을 확인한 뒤 연락드립니다. 인수 장소의 자세한 내용은 예약이 확정된 후 안내해 드립니다.",
 "ok_wa": "WhatsApp으로 사진 보내기",
 "q12": "오사카시 밖으로도 배송되나요?",
 "a12": "정액 요금은 오사카시 내 숙소가 대상입니다. 교토 등 그 밖의 목적지는 별도 요금의 개별 문의이며 가능 여부를 확인합니다. 양식으로 보내시거나 먼저 WhatsApp으로 문의해 주세요.",
-"how_note": "일반 예약은 도착일 7일 전까지(일본 시간) 접수합니다. 7일 이내 요청은 개별 문의로 받으며 수락을 보장하지는 않습니다. 요청은 예약 확정이 아니며, 결제는 확정 후에 이루어집니다.",
+"how_note": "일반 예약은 도착일 전날까지(일본 시간) 접수합니다. 당일 도착은 개별 문의로 보내실 수 있으며 수락을 보장하지 않습니다. 요청은 예약 확정이 아니며, 결제는 확정 후에 받습니다.",
 "pr3": "희망 시간대 지정 (예약 1건당)",
 "price_custom": "개별 문의(오사카시 밖, 특별한 전달 방법 등)는 별도 견적입니다. 시간대 지정은 운영 확인이 전제입니다.",
-"cutoff_p": "일반 예약은 도착일 7일 전까지(일본 시간) 접수합니다. 그보다 임박한 날짜도 개별 문의는 보내실 수 있습니다.",
-"cutoff_hit": "이 날짜는 7일 이내라서 일반 예약 접수 기한이 지났습니다. 개별 문의로는 보내실 수 있습니다. 수락을 보장하지 않으며 요금은 개별 안내드립니다. 급하신 경우 WhatsApp으로도 문의해 주세요.",
+"cutoff_p": "일반 예약은 도착일 전날까지(일본 시간) 접수합니다. 당일 도착은 개별 문의로 보내실 수 있습니다.",
+"cutoff_hit": "이 날짜는 당일이라 일반 예약 마감(전날까지)이 지났습니다. 개별 문의로 보내실 수 있습니다. 수락을 보장하지 않으며 요금은 개별 안내합니다. 급하시면 WhatsApp으로도 연락해 주세요.",
 "svc_h": "원하시는 내용",
 "xn_h": "참고 사항(선택)",
 "xt_h": "희망 시간(선택)",
@@ -871,7 +911,7 @@ const i18n = {
 "dm_locker": "역 코인로커",
 "dm_direct_s": "협의한 장소에서 직접 전달합니다. 개별 안내해 드립니다.",
 "dm_direct": "직접 전달",
-"dm_acc_s": "오사카시 내 호텔·민박·게스트하우스. 표준 요금이 적용됩니다.",
+"dm_acc_s": "오사카시 내 에어비앤비·민박·게스트하우스·무인 숙소·호텔. 표준 요금이 적용됩니다.",
 "dm_acc": "숙소로 배송",
 "dm_h": "어떻게 받으시겠어요?",
 "svc_none": "오사카시 내 숙소로 배송 (표준)",
@@ -911,7 +951,20 @@ const i18n = {
 "zh": {
 "nav_book": "立即預約",
 "hero_h": "行李比您先抵達。",
-"hero_p": "在 KIX 寄放行李，當天送到大阪市內的住宿地點。抵達的那一刻起，就能輕鬆暢遊大阪。",
+"hero_p": "距離入住還有一段時間，住宿處卻無法寄放行李？請把行李交給我們，在 KIX 寄放。我們會當天送到大阪市內的 Airbnb、民宿、旅舍或無人管理的住宿地點。",
+"host_cta": "透過 WhatsApp 洽詢",
+"host_4": "可直接放進給房客的訊息中，作為介紹用的服務。",
+"host_3": "房東不需要自己代收或保管行李。",
+"host_2": "即使住宿處無法寄放行李，也能向房客介紹替代方案。",
+"host_1": "解決房客在入住前必須帶著行李到處走的困擾。",
+"host_p": "抵達 KIX 的旅客，常需要帶著行李等到入住時間。若您的住宿無法代為保管行李，可以將本服務介紹給房客。",
+"host_h": "致 Airbnb 房東與住宿業者",
+"bag_row": "行李箱・行李",
+"f_addr_opt": "送達地址（選填）",
+"f_line_opt": "LINE ID（選填）",
+"f_wa_opt": "WhatsApp 號碼（選填）",
+"f_name_opt": "姓名（選填）",
+"f_flight_opt": "航班編號（選填）",
 "cta": "立即預約行李配送",
 "trust1": "已登記的輕型貨運業者",
 "trust2": "KIX 至大阪市內當日送達",
@@ -919,19 +972,19 @@ const i18n = {
 "hero_price": "第1件 ¥5,000，每多1件 ¥2,500（含稅）。配送至大阪市內。",
 "hero_target": "當日送達依確認後的營運排程安排。交通、天候、航班延誤、取貨條件與住宿入館狀況可能影響時間。",
 "why_h": "為什麼選擇我們",
-"w1_h": "一抵達就能暢遊大阪",
-"w1_p": "不用先繞去飯店，直接開始觀光。",
-"w2_h": "標準方案以外，歡迎先洽詢",
-"w2_p": "大阪市內的飯店、旅舍與民宿適用固定價格。大阪市外、車站投幣式置物櫃、直接交接等，皆以個別洽詢處理，不會事先承諾。",
+"w1_h": "把入住前的時間，留給觀光",
+"w1_p": "不必拖著行李搭電車，也不必等到入住時間。即使住宿處無法寄放行李，也能從機場直接開始觀光。",
+"w2_h": "為無法寄放行李的住宿而設",
+"w2_p": "Airbnb、民宿、無人管理住宿與旅舍，常無法在入住前代為保管行李。我們以固定價格送到大阪市內這類住宿地點，飯店也可使用。大阪市外、車站投幣式置物櫃與直接交接，皆以個別洽詢處理，不會事先承諾。",
 "w3_h": "價格與規則，一目了然",
 "w3_p": "第1件 ¥5,000，每多1件 ¥2,500（含稅）。送出申請前，即可看到受理期限、最低成行條件與不可運送的物品。",
 "how_h": "使用流程",
 "s1_h": "送出申請",
-"s1_p": "填寫預約表單。一般預約受理至抵達日前7天。",
+"s1_p": "填寫預約表單。一般預約受理至抵達日前一天。",
 "s2_h": "審核後通知",
-"s2_p": "我們會確認營運與最低成行條件，原則上於抵達日前5天通知是否成行。此時不會收取任何費用。",
+"s2_p": "我們會確認營運與最低成行條件，並通知是否成行。此時不會收取任何費用。",
 "s3_h": "在 KIX 交付行李",
-"s3_p": "請在確認成行後通知的集合地點交付行李。第1航廈：1樓一般車輛上下客車道附近。第2航廈：入境出口前的停車場／上下客區域附近。確切地點將於確認成行後通知。",
+"s3_p": "請在 KIX 交付行李。交付地點的詳細資訊，將在預約確認後通知您。",
 "s4_h": "配送",
 "s4_p": "配送至大阪市內的住宿地點；若另有確認的交付方式，則依該方式處理。完成後，可行時會傳送照片或影片。",
 "book_h": "預約行李配送",
@@ -942,7 +995,7 @@ const i18n = {
 "f_date": "抵達日期",
 "f_time": "預計抵達時間",
 "f_flight": "航班編號",
-"f_flight_note": "我們會依航班編號確認航廈，並事先通知集合地點。",
+"f_flight_note": "選填。若提供航班編號，我們會配合抵達時間準備。交付地點的詳細資訊，將在預約確認後通知您。",
 "f_qty": "行李件數",
 "f_size": "依尺寸選擇件數",
 "choose": "請選擇",
@@ -959,7 +1012,7 @@ const i18n = {
 "at_guest": "旅舍",
 "f_aname": "住宿名稱",
 "f_addr": "送達地址",
-"f_osaka": "我確認此地址位於大阪市內。",
+"f_osaka": "我確認住宿地點位於大阪市內。",
 "f_method": "交付方式",
 "m_front": "飯店櫃檯",
 "m_door": "門口／指定地點",
@@ -967,7 +1020,7 @@ const i18n = {
 "f_place": "放置地點",
 "f_dnote": "交付備註",
 "f_name": "姓名",
-"f_contact_note": "請至少填寫一種聯絡方式。",
+"f_contact_note": "電子郵件為必填。若希望透過 WhatsApp 或 LINE 聯絡，請選填。",
 "f_wa": "WhatsApp 號碼",
 "f_line": "LINE ID",
 "f_email": "電子郵件",
@@ -990,7 +1043,7 @@ const i18n = {
 "e_agree": "請勾選以繼續。",
 "sum_h": "預約內容確認",
 "min_h": "最低成行條件",
-"min_p": "營運者會彙整多筆申請一併確認。同一次營運所涵蓋的申請合計達行李4件以上，或使用者3人以上即可成行，不需要單一申請就達到。原則上於抵達日前5天通知是否成行。未達條件時，我們可能事先通知並取消，不收取取消費。",
+"min_p": "營運者會彙整多筆申請一併確認。同一次營運所涵蓋的申請合計達行李4件以上，或使用者3人以上即可成行，不需要單一申請就達到。我們會在確認申請後通知是否成行。未達條件時，我們可能事先通知並取消，不收取取消費。",
 "pay_h": "付款",
 "pay_p": "此階段不會收取費用。確認成行後，可於現場以現金（日圓）付款，或在可使用時透過線上付款連結付款。",
 "ok_h": "已收到您的預約申請",
@@ -1007,15 +1060,15 @@ const i18n = {
 "q2": "可以送到 Airbnb 嗎？",
 "a2": "可以。可配送至 Airbnb、民宿與旅舍，需事先確認並遵守建築物規定。",
 "q3": "放置在指定地點的方式如何運作？",
-"a3": "配送至指定地點，須遵守住宿規定並事先與您達成共識。可能需要正確的進入資訊，例如大樓密碼或鑰匙盒密碼。不保證能進入上鎖的大樓或房間。若無法進入，我們會聯絡您，並與您協議其他交付方式。可行時會傳送照片或影片。",
+"a3": "配送至指定地點，須遵守住宿規定並事先與您達成共識。若需要大樓密碼或鑰匙盒密碼，將在預約確認後另行與您聯絡確認。不保證能進入上鎖的大樓或房間。若無法進入，我們會聯絡您，並與您協議其他交付方式。可行時會傳送照片或影片。",
 "q4": "行李何時會到？",
 "a4": "從 KIX 當日送達正是本服務的宗旨，並依確認後的營運排程安排。送達時間會受航班、交通、天候、取貨條件與住宿狀況影響，因此無法承諾確切抵達時刻。",
 "q5": "預約會立即確認嗎？",
-"a5": "不會。預約只是申請。我們會確認營運狀況，原則上於抵達日前5天通知是否成行。",
+"a5": "不會。預約只是申請。我們會確認營運狀況後，通知您是否成行。",
 "q6": "未達最低條件會怎麼樣？",
 "a6": "我們會事先聯絡您，並可能免費取消。",
-"q7": "抵達日前7天內還能預約嗎？",
-"a7": "一般預約受理至抵達日前7天（日本時間）。若更近，請透過表單送出個別洽詢，或用 WhatsApp 聯絡我們。不保證能受理。",
+"q7": "最晚何時可以預約？",
+"a7": "一般預約受理至抵達日前一天（日本時間）。當天抵達請以個別洽詢方式，透過表單或 WhatsApp 與我們聯絡，不保證能受理。",
 "q8": "費用多少？",
 "a8": "第1件 ¥5,000，每多1件 ¥2,500（含稅），最多6件，已包含標準當日配送。指定兩小時時段為每筆預約 +¥1,500。特殊安排為個別報價。",
 "q9": "何時付款？",
@@ -1032,11 +1085,11 @@ const i18n = {
 "ft_op": "營運：Jline・已登記的輕型貨運業者",
 "ft_route": "KIX 至大阪市內",
 "priv_h": "隱私權政策",
-"priv_b": "您輸入的資料僅用於安排、配送與支援行李申請。\n資料儲存在營運者管理的非公開 Google 試算表中，不會自動刪除。如需更正或刪除，請與我們聯絡。\n大樓密碼與鑰匙盒密碼也會存放在同一份試算表，請僅在必要時填寫。\n我們不會出售您的資料。本文為暫定版本，日後會更新。",
+"priv_b": "您輸入的資料僅用於安排、配送與支援行李申請。\n資料儲存在營運者管理的非公開 Google 試算表中，不會自動刪除。如需更正或刪除，請與我們聯絡。\n本表單不會詢問大樓密碼或鑰匙盒密碼。僅在配送需要時，才會於預約確認後另行聯絡您。\n我們不會出售您的資料。本文為暫定版本，日後會更新。",
 "terms_h": "服務條款",
-"terms_b": "營運者：Jline（已登記的輕型貨物運送業者）。\n範圍：固定價格適用於大阪市內的住宿地點。其他地點與特殊安排為個別洽詢，另行報價，不保證受理。\n預約：一般預約受理至抵達日前7天（日本時間）。更近的申請以個別洽詢處理。申請並非預約確認。\n最低成行條件：同一次營運所涵蓋的申請合計行李4件以上，或使用者合計3人以上。原則上於抵達日前5天通知是否成行。未達條件時，我們可能事先通知並取消，不收取取消費。\n費用：第1件 ¥5,000，每多1件 ¥2,500（含稅），最多6件。指定兩小時時段為每筆預約 +¥1,500，需經營運確認。\n配送時間：當天送達為目標，並非保證。會依航班、營運排程、交通、天候，以及收件與住宿地點的狀況而定。\n行李：每件三邊總和最多160公分、重量最多25公斤。超過者需事先洽詢。請將行李箱上鎖。現金、護照等重要旅行證件、貴金屬、筆電、相機等精密電子產品、玻璃瓶等易碎貴重物品、危險物品，以及法令、運送條件或保險條款禁止的物品，皆無法運送。\n放置於指定地點：須遵守住宿規定並事先達成共識。不保證能進入上鎖的大樓或房間。若無法進入，我們會聯絡您並協議可行的其他方式。\n事故・損壞：依適用的輕型貨物運送條款及所投保保險的保障範圍與條件處理。\n付款：確認成行後，以現場現金（日圓）或可使用時的線上付款連結支付。\n本條款為暫定版本，日後會更新。",
+"terms_b": "營運者：Jline（已登記的輕型貨物運送業者）。\n範圍：固定價格適用於大阪市內的住宿地點。其他地點與特殊安排為個別洽詢，另行報價，不保證受理。\n預約：一般預約受理至抵達日前一天（日本時間）。當天抵達以個別洽詢處理。申請並非預約確認。\n最低成行條件：同一次營運所涵蓋的申請合計行李4件以上，或使用者合計3人以上。我們會在確認申請後通知是否成行。未達條件時，我們可能事先通知並取消，不收取取消費。\n費用：第1件 ¥5,000，每多1件 ¥2,500（含稅），最多6件。指定兩小時時段為每筆預約 +¥1,500，需經營運確認。\n配送時間：當天送達為目標，並非保證。會依航班、營運排程、交通、天候，以及收件與住宿地點的狀況而定。\n行李：每件三邊總和最多160公分、重量最多25公斤。超過者需事先洽詢。請將行李箱上鎖。現金、護照等重要旅行證件、貴金屬、筆電、相機等精密電子產品、玻璃瓶等易碎貴重物品、危險物品，以及法令、運送條件或保險條款禁止的物品，皆無法運送。\n放置於指定地點：須遵守住宿規定並事先達成共識。不保證能進入上鎖的大樓或房間。若無法進入，我們會聯絡您並協議可行的其他方式。\n事故・損壞：依適用的輕型貨物運送條款及所投保保險的保障範圍與條件處理。\n付款：確認成行後，以現場現金（日圓）或可使用時的線上付款連結支付。\n本條款為暫定版本，日後會更新。",
 "trans_h": "運送資訊",
-"trans_b": "事業：已登記的輕型貨運（黑色車牌車輛）。\n營運：Jline。\n區間：關西國際機場（KIX）至大阪市內住宿地點。\n集合地點：第1航廈為1樓一般車輛上下客車道附近，第2航廈為入境出口前的停車場區域。確切地點將事先確認後通知。\n營運者地址與聯絡方式：由營運者後續補充。",
+"trans_b": "事業：已登記的輕型貨運（黑色車牌車輛）。\n營運：Jline。\n區間：關西國際機場（KIX）至大阪市內住宿地點。\n交付地點：詳細資訊將在預約確認後通知。\n營運者地址與聯絡方式：由營運者後續補充。",
 "price_h": "簡單透明的價格",
 "u1": "件",
 "un": "件",
@@ -1056,24 +1109,24 @@ const i18n = {
 "szc_M": "56–70公分",
 "szc_L": "71–85公分",
 "szc_X": "超過85公分",
-"f_size_note": "請依尺寸選擇件數。預約後我們會透過您提供的照片確認尺寸。視尺寸、重量與件數，可能無法受理。",
+"f_size_note": "請選擇行李件數。尺寸會在預約後，透過您提供的照片確認。視尺寸、重量與件數，可能無法受理。",
 "consult_h": "想要標準方案以外的安排嗎？",
-"consult_p": "大阪市外、抵達日前7天內、車站投幣式置物櫃與直接交接，皆為個別洽詢。您可以透過此表單送出，或先用 WhatsApp 與我們聯絡。我們無法保證一定能符合您的需求，但會盡力確認可行的方式。",
+"consult_p": "大阪市外、當天抵達、車站投幣式置物櫃與直接交接，皆為個別洽詢。您可透過本表單送出，或先以 WhatsApp 與我們聯絡。我們無法保證一定能滿足您的需求，但很樂意確認可行的方式。",
 "consult_btn": "用 WhatsApp 洽詢",
-"near_p": "日期相當接近。當天與前一天的申請需個別確認，請先透過 WhatsApp 與我們聯絡。我們無法保證一定能符合您的需求。",
+"near_p": "當天的申請需個別確認，請先以 WhatsApp 與我們聯絡。我們無法保證能滿足您的需求。",
 "f_time_note": "若航班延誤，請透過 WhatsApp 或 LINE 告知我們即可。",
-"f_addr_note": "此表單適用於大阪市內的地址。其他地區請先透過 WhatsApp 與我們聯絡。",
+"f_addr_note": "請填寫您所知道的資訊。地址也可以在預約後再確認。本表單適用於大阪市內；其他地區請先以 WhatsApp 與我們聯絡。",
 "m_front_note": "會在入住時間前抵達嗎？許多飯店可在櫃檯代為保管行李。若您已事先聯絡飯店，請在備註中告訴我們。",
 "ok_next_h": "下一步：請傳送行李照片給我們",
-"ok_next_p": "請連同預約編號，透過 WhatsApp 或 LINE 傳送行李照片。確認航班與最低成行條件後，我們會通知您航廈與確切集合地點。",
+"ok_next_p": "請連同預約編號，透過 WhatsApp 或 LINE 傳送行李照片。確認航班與最低成行條件後，我們會與您聯絡。交付地點的詳細資訊，將在預約確認後通知您。",
 "ok_wa": "用 WhatsApp 傳送照片",
 "q12": "可以送到大阪市外嗎？",
 "a12": "固定價格適用於大阪市內的住宿地點。京都等其他地點為個別洽詢，另行報價，並視可行性而定。請先送出洽詢，或用 WhatsApp 聯絡我們。",
-"how_note": "一般預約受理至抵達日前7天（日本時間）。7天內的申請以個別洽詢處理，不保證能受理。申請並非預約確認，費用於確認成行後才收取。",
+"how_note": "一般預約受理至抵達日前一天（日本時間）。當天抵達可以個別洽詢方式送出，不保證受理。申請並非預約確認，確認成行後才會收費。",
 "pr3": "指定配送時段（每筆預約）",
 "price_custom": "特殊安排與大阪市外地點需個別報價。時段指定需經營運確認。",
-"cutoff_p": "一般預約受理至抵達日前7天（日本時間）。更近的日期仍可送出個別洽詢。",
-"cutoff_hit": "此日期在7天內，已超過一般預約的受理期限。您仍可送出個別洽詢。我們不保證能受理，費用將個別通知。若需要較快回覆，也可以用 WhatsApp 與我們聯絡。",
+"cutoff_p": "一般預約受理至抵達日前一天（日本時間）。當天抵達仍可以個別洽詢方式送出。",
+"cutoff_hit": "此日期為當天，已超過一般預約的受理期限（抵達日前一天）。您仍可送出個別洽詢。不保證受理，費用將個別通知。若有急需，也可透過 WhatsApp 聯絡我們。",
 "svc_h": "您需要什麼服務？",
 "xn_h": "備註（選填）",
 "xt_h": "希望時間（選填）",
@@ -1089,7 +1142,7 @@ const i18n = {
 "dm_locker": "車站投幣置物櫃",
 "dm_direct_s": "在雙方約定的地點交接，將個別確認。",
 "dm_direct": "面交",
-"dm_acc_s": "大阪市內的飯店、民宿或旅館。適用標準費用。",
+"dm_acc_s": "大阪市內的 Airbnb、民宿、旅舍、無人管理住宿或飯店。適用標準費用。",
 "dm_acc": "送至住宿地點",
 "dm_h": "希望如何交付？",
 "svc_none": "配送至大阪市內住宿地點（標準）",
@@ -1195,16 +1248,15 @@ function onMode(){const dt=v("date");$("near").classList.toggle("hide",!(validDa
   $("boxAcc").classList.toggle("hide",!acc);$("boxAlt").classList.toggle("hide",acc);
   $("xtimeRow").classList.toggle("hide",s!=="direct");
   if(!acc){const k=s==="other"?"out_of_area":s,nk={direct:"direct",locker:"locker",out_of_area:"out"}[k];$("xplaceL").textContent=t("xp_"+nk);$("altNote").textContent=t("alt_"+nk);}
-  $("doorBox").classList.toggle("hide",$("method").value!=="door");
   renderTW();sendLabel();}
 function applyOk(){if(okKind==="inquiry"){$("okH").textContent=t("ok_inq_h");$("okP").textContent=t("ok_inq_p");$("okNext").style.display="none";}else{$("okH").textContent=t("ok_h");$("okP").textContent=t("ok_p");$("okNext").style.display="";}}
-const bag={S:0,M:0,L:0,XL:0};
-const sumBags=()=>bag.S+bag.M+bag.L+bag.XL;
-const sizeStr=()=>["S","M","L","XL"].filter(k=>bag[k]).map(k=>k+" × "+bag[k]).join(", ");
-function renderBags(){const n=sumBags();for(const k in bag)$("n-"+k).textContent=bag[k];$("cnt").textContent=n+" / "+CONFIG.maxBags;$("qty").value=n?String(n):"";renderPrice();document.querySelectorAll("#g-size .cbtn").forEach(b=>{b.disabled=Number(b.dataset.d)<0?bag[b.dataset.v]===0:n>=CONFIG.maxBags;});}
+const bag={N:0};
+const sumBags=()=>bag.N;
+const sizeStr=()=>"";
+function renderBags(){const n=sumBags();$("n-N").textContent=n;$("cnt").textContent=n+" / "+CONFIG.maxBags;$("qty").value=n?String(n):"";renderPrice();document.querySelectorAll("#g-size .cbtn").forEach(b=>{b.disabled=Number(b.dataset.d)<0?bag[b.dataset.v]===0:n>=CONFIG.maxBags;});}
 const waLink=t=>"https://wa.me/"+CONFIG.whatsapp.replace(/\D/g,"")+(t?"?text="+encodeURIComponent(t):"");
-function setWa(){[["consultBtn","Hello, I would like to ask about delivery outside Osaka City, or a same-day / day-before booking."],["nearWa","Hello, I would like to ask about a same-day / day-before booking."]].forEach(([id,txt])=>{const a=$(id);if(CONFIG.whatsapp){a.href=waLink(txt);a.style.display="";}else a.style.display="none";});}
-(function(){document.querySelectorAll("#g-size .cbtn").forEach(b=>b.onclick=()=>{const k=b.dataset.v,dl=Number(b.dataset.d);if(dl>0&&sumBags()>=CONFIG.maxBags)return;if(dl<0&&bag[k]===0)return;bag[k]+=dl;if(errs.qty){delete errs.qty;renderErrors();}renderBags();});document.querySelectorAll(".stp").forEach(b=>b.onclick=()=>{const v=Math.min(CONFIG.maxTravelers,Math.max(1,(parseInt($("pax").value,10)||1)+Number(b.dataset.d)));$("pax").value=v;$("pax").dispatchEvent(new Event("input",{bubbles:true}));});})();
+function setWa(){[["consultBtn","Hello, I would like to ask about delivery outside Osaka City, or a same-day / day-before booking."],["nearWa","Hello, I would like to ask about a same-day booking."],["hostWa","Hello, I am an Airbnb host / accommodation owner and would like to ask about this service."]].forEach(([id,txt])=>{const a=$(id);if(CONFIG.whatsapp){a.href=waLink(txt);a.style.display="";}else a.style.display="none";});}
+(function(){document.querySelectorAll("#g-size .cbtn").forEach(b=>b.onclick=()=>{const k=b.dataset.v,dl=Number(b.dataset.d);if(dl>0&&sumBags()>=CONFIG.maxBags)return;if(dl<0&&bag[k]===0)return;bag[k]+=dl;if(errs.qty){delete errs.qty;renderErrors();}renderBags();});})();
 
 function renderErrors(){
   document.querySelectorAll(".err").forEach(e=>e.textContent="");
@@ -1227,27 +1279,22 @@ function check(n){
   if(n===1){
     if(!v("date"))e.date="e_req";else if(!validDate(v("date"))||v("date")<jstToday())e.date="e_date";
     if(!v("time"))e.time="e_req";
-    if(!v("flight"))e.flight="e_req";else if(!/^[A-Za-z0-9]{2}\s?\d{1,4}[A-Za-z]?$/.test(v("flight")))e.flight="e_flight";
+    if(v("flight")&&!/^[A-Za-z0-9]{2}\s?\d{1,4}[A-Za-z]?$/.test(v("flight")))e.flight="e_flight";
   }
   if(n===2){
     if(calcPrice(sumBags())==null)e.qty="e_qty";
-    const px=Number(v("pax"));if(!/^\d+$/.test(v("pax"))||px<1||px>CONFIG.maxTravelers)e.pax="e_pax";
-    if(!$("photo").checked)e.photo="e_agree";
     if(svc()==="none"){
       if(!v("aname"))e.aname="e_req";
-      if(!v("addr"))e.addr="e_req";
       if(!$("osaka").checked)e.osaka="e_agree";
       if(!$("permit").checked)e.permit="e_agree";
       const twv=$("tw").value;if(twv&&(isInq()||!CONFIG.windows.some(w=>twKey(w)===twv&&twEligible(v("time"),w))))e.tw="e_tw";
-      if($("method").value==="door"&&!v("dplace"))e.dplace="e_req";
     }else if(!v("xplace"))e.xplace="e_req";
   }
   if(n===3){
-    if(!v("name"))e.name="e_req";
     const hasWa=!!v("wa"),hasLine=!!v("line"),hasMail=!!v("email");
     if(hasWa&&!/^\+?[0-9][0-9\s\-()]{5,24}$/.test(v("wa")))e.wa="e_wa";
     if(hasMail&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v("email")))e.email="e_email";
-    if(!hasWa&&!hasLine&&!hasMail)e.contact="e_contact";
+    if(!hasMail)e.email="e_req";
     if(!$("legal").checked)e.legal="e_agree";
   }
   return e;
@@ -1270,30 +1317,30 @@ $("back").onclick=()=>{errs={};renderErrors();if(step>1)show(step-1);};
 
 /* ============ payload / summary ============ */
 function payload(){
-  const sv=svc(),acc=sv==="none",door=acc&&$("method").value==="door",inq=isInq();
-  const dn=acc?(door?["Place: "+v("dplace"),v("dnote")].filter(Boolean).join(" | "):""):[v("xtime")?"Preferred time: "+v("xtime"):"",v("xnote")].filter(Boolean).join(" | ");
+  const sv=svc(),acc=sv==="none",inq=isInq();
+  const dn=acc?"":[v("xtime")?"Preferred time: "+v("xtime"):"",v("xnote")].filter(Boolean).join(" | ");
   const dmeth=acc?$("method").value:(sv==="direct"||sv==="locker"?sv:"custom");
   return{clientRequestId:reqId,language:lang,source:"web-lp",requestKind:inq?"inquiry":"standard",inquiryType:sv,arrivalDate:v("date"),arrivalTime:v("time"),flight:v("flight").toUpperCase(),
-    quantity:sumBags(),sizes:Object.assign({},bag),travelers:Number(v("pax")),accommodationType:acc?$("atype").value:"",accommodationName:acc?v("aname"):"",
-    address:acc?v("addr"):v("xplace"),deliveryMethod:dmeth,timeWindow:(inq||!acc)?"":$("tw").value,accessInfo:door?v("dkey"):"",dropoffNotes:dn,name:v("name"),whatsapp:v("wa"),line:v("line"),email:v("email"),
+    quantity:sumBags(),sizes:{},travelers:null,accommodationType:acc?$("atype").value:"",accommodationName:acc?v("aname"):"",
+    address:acc?v("addr"):v("xplace"),deliveryMethod:dmeth,timeWindow:(inq||!acc)?"":$("tw").value,accessInfo:"",dropoffNotes:dn,name:v("name"),whatsapp:v("wa"),line:v("line"),email:v("email"),
     notes:v("notes"),estimatedTotal:totalNow(),legalAgreement:$("legal").checked,osakaConfirmed:acc?$("osaka").checked:false,
-    permitAgreement:acc?$("permit").checked:false,photoAgreement:$("photo").checked,website:v("hp")};
+    permitAgreement:acc?$("permit").checked:false,photoAgreement:false,website:v("hp")};
 }
 function renderSummary(){
   const p=payload(),dl=$("sum");dl.textContent="";
   const sel=(id)=>$(id).selectedOptions[0]?$(id).selectedOptions[0].textContent:"";
   const tw=p.timeWindow?p.timeWindow.replace("-","–")+" (+"+yen(CONFIG.windowFee)+")":"";
   const sv=p.inquiryType,acc=sv==="none",dk={none:"acc",direct:"direct",locker:"locker",out_of_area:"out",other:"out"}[sv];
-  const head=[["req_h",p.requestKind==="inquiry"?t("req_inq"):t("req_std")],["dm_h",t("dm_"+dk)],["f_name",p.name],["f_date",p.arrivalDate],["f_time",p.arrivalTime],["f_flight",p.flight],["f_qty",String(p.quantity||"")],["f_size",sizeStr()],["f_pax",String(p.travelers)]];
-  const mid=acc?[["f_atype",sel("atype")],["f_aname",p.accommodationName],["f_addr",p.address],["f_method",sel("method")],["f_tw",tw],["f_key",p.accessInfo?"••••••":""],["f_dnote",p.dropoffNotes]]
+  const head=[["req_h",p.requestKind==="inquiry"?t("req_inq"):t("req_std")],["dm_h",t("dm_"+dk)],["f_name",p.name],["f_date",p.arrivalDate],["f_time",p.arrivalTime],["f_flight",p.flight],["f_qty",String(p.quantity||"")]];
+  const mid=acc?[["f_atype",sel("atype")],["f_aname",p.accommodationName],["f_addr",p.address],["f_method",sel("method")],["f_tw",tw]]
     :[["xp_"+({direct:"direct",locker:"locker",out_of_area:"out",other:"out"}[sv]),p.address],["f_dnote",p.dropoffNotes]];
   const rows=head.concat(mid,[["f_wa",p.whatsapp],["f_line",p.line],["f_email",p.email],["f_notes",p.notes],["total",p.estimatedTotal==null?t("inq_price"):yen(p.estimatedTotal)]]);
   rows.forEach(([k,val])=>{if(!val)return;const a=document.createElement("dt"),b=document.createElement("dd");a.textContent=t(k);b.textContent=val;dl.append(a,b);});
 }
 function fallbackMsg(){
   const p=payload(),inq=p.requestKind==="inquiry";
-  return[(inq?"Inquiry – ":"Booking request – ")+CONFIG.serviceName,"Request type: "+(inq?"individual inquiry (not a booking)":"standard booking request"),"Service: "+p.inquiryType,"Arrival: "+p.arrivalDate+" "+p.arrivalTime,"Flight: "+p.flight,"Bags: "+p.quantity+" ("+sizeStr()+")","Travelers: "+p.travelers,
-    (p.inquiryType==="none"?"Accommodation: "+p.accommodationType+" – "+p.accommodationName+"\nAddress: "+p.address:"Place / destination: "+p.address),"Delivery: "+p.deliveryMethod+(p.dropoffNotes?" – "+p.dropoffNotes:""),"Preferred time window: "+(p.timeWindow||"none (standard)"),"Access info: "+(p.accessInfo?"will be provided separately":"-"),
+  return[(inq?"Inquiry – ":"Booking request – ")+CONFIG.serviceName,"Request type: "+(inq?"individual inquiry (not a booking)":"standard booking request"),"Service: "+p.inquiryType,"Arrival: "+p.arrivalDate+" "+p.arrivalTime,"Flight: "+p.flight,"Bags: "+p.quantity,
+    (p.inquiryType==="none"?"Accommodation: "+p.accommodationType+" – "+p.accommodationName+"\nAddress: "+p.address:"Place / destination: "+p.address),"Delivery: "+p.deliveryMethod+(p.dropoffNotes?" – "+p.dropoffNotes:""),"Preferred time window: "+(p.timeWindow||"none (standard)"),
     "Name: "+p.name,"WhatsApp: "+p.whatsapp,"LINE: "+p.line,"Email: "+p.email,"Notes: "+p.notes,"Estimated total: "+(p.estimatedTotal==null?"to be quoted":yen(p.estimatedTotal)),
     "Minimum operation: the operator combines requests (4+ bags OR 3+ travelers in total). Not confirmed until the operator replies. Payment is collected only after confirmation."].join("\n");
 }
@@ -1325,12 +1372,11 @@ async function submit(ev){
   finally{clearTimeout(to);sending=false;$("send").disabled=sent;sendLabel();}
 }
 $("f").addEventListener("submit",submit);
-$("again").onclick=()=>{$("f").reset();$("pax").value="1";Object.keys(bag).forEach(k=>bag[k]=0);sent=false;okKind="standard";twMsgKey="";reqId=newId();errs={};$("done").style.display="none";$("formView").style.display="block";$("fail").style.display="none";$("fb").style.display="none";applyLang();show(1);};
+$("again").onclick=()=>{$("f").reset();Object.keys(bag).forEach(k=>bag[k]=0);sent=false;okKind="standard";twMsgKey="";reqId=newId();errs={};$("done").style.display="none";$("formView").style.display="block";$("fail").style.display="none";$("fb").style.display="none";applyLang();show(1);};
 
 /* ============ misc UI ============ */
 $("tw").addEventListener("change",()=>{twMsgKey="";renderTW();});
 document.querySelectorAll('input[name=dmr]').forEach(r=>r.addEventListener("change",()=>{if(r.checked){$("svc").value=r.value;$("svc").dispatchEvent(new Event("change",{bubbles:true}));}}));
-$("method").addEventListener("change",()=>{$("doorBox").classList.toggle("hide",$("method").value!=="door");});
 ["input","change"].forEach(ev=>$("f").addEventListener(ev,e=>{if(step===3&&e.target.id!=="legal")renderSummary();if(errs[e.target.id]){delete errs[e.target.id];renderErrors();}if(["date","time","svc","atype","method"].indexOf(e.target.id)>=0)onMode();}));
 $("lang").addEventListener("change",e=>{lang=e.target.value;applyLang();});
 $("date").min=jstToday();
