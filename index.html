@@ -181,7 +181,7 @@ input[type=date],input[type=time]{-webkit-appearance:none;appearance:none;displa
       <div class="f"><label for="addr" data-i18n="f_addr_opt"></label><textarea id="addr" maxlength="300"></textarea><p class="note" data-i18n="f_addr_note"></p><p class="err" id="e-addr" role="alert"></p></div>
       <div class="f chk" id="osakaRow"><input type="checkbox" id="osaka"><label for="osaka" data-i18n="f_osaka"></label></div><p class="err" id="e-osaka" role="alert"></p>
       <div class="f chk" id="permitRow"><input type="checkbox" id="permit"><label for="permit" data-i18n="f_permit"></label></div><p class="err" id="e-permit" role="alert"></p>
-      <div class="f"><label for="method" data-i18n="f_method"></label><select id="method"><option value="frontdesk" data-i18n="m_front"></option><option value="door" data-i18n="m_door"></option><option value="other" data-i18n="m_other"></option></select><p class="note" data-i18n="m_front_note"></p></div>
+      <div class="f"><label for="method" data-i18n="f_method"></label><select id="method"><option value="door" data-i18n="m_door"></option><option value="frontdesk" data-i18n="m_front"></option><option value="other" data-i18n="m_other"></option></select><p class="note" data-i18n="m_front_note"></p></div>
       <div class="f"><label for="tw" data-i18n="tw_h"></label><select id="tw"></select><p class="note" id="twNote" role="status"></p><p class="note" id="twStatic"></p><p class="err" id="e-tw" role="alert"></p></div>
       </div>
       <div id="boxAlt" class="hide">
@@ -321,8 +321,8 @@ const i18n = {
 "f_addr": "Destination address",
 "f_osaka": "I confirm my accommodation is within Osaka City.",
 "f_method": "Delivery method",
-"m_front": "Hotel Front Desk",
-"m_door": "Door / Designated Location",
+"m_front": "Front desk / reception (staffed)",
+"m_door": "Entrance / designated place",
 "f_key": "Building Entrance / Lockbox PIN",
 "f_place": "Drop-off place",
 "f_dnote": "Notes for hand-over",
@@ -423,7 +423,7 @@ const i18n = {
 "near_p": "Same-day requests are checked individually, so please message us on WhatsApp first. We can't promise we'll be able to meet your request.",
 "f_time_note": "If your flight is delayed, just let us know on WhatsApp or LINE.",
 "f_addr_note": "Add what you know. We can also confirm the address with you after booking. This form is for Osaka City. For anywhere else, please message us on WhatsApp first.",
-"m_front_note": "Arriving before check-in? Many hotels will hold luggage at the front desk. If you have arranged this, tell us in the notes.",
+"m_front_note": "We confirm the exact spot with you after booking. If you have already arranged something with your host or the front desk, tell us in the notes.",
 "ok_next_h": "Next step: send us photos of your bags",
 "ok_next_p": "Please send photos of your luggage, together with your reservation ID, on WhatsApp or LINE. After checking your flight and the minimum operation conditions, we will contact you. Pickup location details will be provided after your booking is confirmed.",
 "ok_wa": "Send photos on WhatsApp",
@@ -552,7 +552,7 @@ const i18n = {
 "f_addr": "届け先の住所",
 "f_osaka": "宿泊先が大阪市内であることを確認しました。",
 "f_method": "受け渡し方法",
-"m_front": "ホテルのフロント",
+"m_front": "フロント・受付(スタッフのいる施設)",
 "m_door": "玄関前・指定の場所",
 "f_key": "オートロック暗証番号/キーボックス番号",
 "f_place": "置き場所",
@@ -654,7 +654,7 @@ const i18n = {
 "near_p": "当日のご依頼は、個別に確認します。先にWhatsAppでご連絡ください。ご希望に添えない場合もあります。",
 "f_time_note": "フライトが遅れた場合は、WhatsAppまたはLINEでお知らせください。",
 "f_addr_note": "わかる範囲で入力してください。住所は予約後にあらためて確認することもできます。このフォームは大阪市内が対象です。市外の場合は、先にWhatsAppでご連絡ください。",
-"m_front_note": "チェックインより前に到着しますか?多くのホテルでは、フロントで荷物を預かってもらえます。手配済みの場合は、備考にご記入ください。",
+"m_front_note": "具体的な受け渡し場所は、予約後に確認します。ホストやフロントとすでに話がついている場合は、備考にご記入ください。",
 "ok_next_h": "次のステップ:荷物の写真をお送りください",
 "ok_next_p": "予約IDを添えて、荷物の写真をWhatsAppまたはLINEでお送りください。便名と最低催行条件を確認のうえ、ご連絡します。お預かり場所の詳細は、予約の確定後にご案内します。",
 "ok_wa": "WhatsAppで写真を送る",
@@ -783,8 +783,8 @@ const i18n = {
 "f_addr": "배송지 주소",
 "f_osaka": "숙소가 오사카시 내임을 확인했습니다.",
 "f_method": "전달 방법",
-"m_front": "호텔 프런트",
-"m_door": "문 앞 / 지정 장소",
+"m_front": "프런트 / 리셉션 (직원이 있는 시설)",
+"m_door": "현관 앞 / 지정 장소",
 "f_key": "공동현관 비밀번호 / 키박스 번호",
 "f_place": "두는 장소",
 "f_dnote": "전달 시 참고 사항",
@@ -885,7 +885,7 @@ const i18n = {
 "near_p": "당일 요청은 개별 확인합니다. 먼저 WhatsApp으로 연락해 주세요. 요청에 맞추지 못할 수도 있습니다.",
 "f_time_note": "항공편이 지연되면 WhatsApp이나 LINE으로 알려 주세요.",
 "f_addr_note": "아는 범위에서 입력해 주세요. 주소는 예약 후에 다시 확인할 수도 있습니다. 이 양식은 오사카시 내가 대상입니다. 그 밖의 지역은 먼저 WhatsApp으로 연락해 주세요.",
-"m_front_note": "체크인 전에 도착하시나요? 많은 호텔이 프런트에서 짐을 보관해 줍니다. 이미 요청해 두셨다면 메모에 적어 주세요.",
+"m_front_note": "정확한 전달 위치는 예약 후에 확인합니다. 호스트나 프런트와 이미 협의하셨다면 메모에 적어 주세요.",
 "ok_next_h": "다음 단계: 짐 사진을 보내 주세요",
 "ok_next_p": "예약 ID와 함께 짐 사진을 WhatsApp 또는 LINE으로 보내 주세요. 항공편과 최소 진행 조건을 확인한 뒤 연락드립니다. 인수 장소의 자세한 내용은 예약이 확정된 후 안내해 드립니다.",
 "ok_wa": "WhatsApp으로 사진 보내기",
@@ -1014,7 +1014,7 @@ const i18n = {
 "f_addr": "送達地址",
 "f_osaka": "我確認住宿地點位於大阪市內。",
 "f_method": "交付方式",
-"m_front": "飯店櫃檯",
+"m_front": "櫃檯／接待處（有人員的住宿）",
 "m_door": "門口／指定地點",
 "f_key": "大門密碼／鑰匙盒密碼",
 "f_place": "放置地點",
@@ -1116,7 +1116,7 @@ const i18n = {
 "near_p": "當天的申請需個別確認，請先以 WhatsApp 與我們聯絡。我們無法保證能滿足您的需求。",
 "f_time_note": "若航班延誤，請透過 WhatsApp 或 LINE 告知我們即可。",
 "f_addr_note": "請填寫您所知道的資訊。地址也可以在預約後再確認。本表單適用於大阪市內；其他地區請先以 WhatsApp 與我們聯絡。",
-"m_front_note": "會在入住時間前抵達嗎？許多飯店可在櫃檯代為保管行李。若您已事先聯絡飯店，請在備註中告訴我們。",
+"m_front_note": "確切的交付位置會在預約後與您確認。若已與房東或櫃檯事先聯絡，請在備註中告訴我們。",
 "ok_next_h": "下一步：請傳送行李照片給我們",
 "ok_next_p": "請連同預約編號，透過 WhatsApp 或 LINE 傳送行李照片。確認航班與最低成行條件後，我們會與您聯絡。交付地點的詳細資訊，將在預約確認後通知您。",
 "ok_wa": "用 WhatsApp 傳送照片",
