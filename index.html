@@ -64,7 +64,7 @@ textarea{min-height:96px;resize:vertical}
 /* steps */
 .steps{list-style:none;padding:0;margin:0;display:grid;gap:14px;counter-reset:s}
 .steps li{counter-increment:s;position:relative;display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:start;background:var(--card);border:1px solid var(--rule);border-radius:var(--r);padding:20px 18px;box-shadow:var(--sh)}
-.steps li::before{content:counter(s);width:44px;height:44px;border-radius:50%;background:#1f3a5f;color:#fff;display:grid;place-items:center;font:800 1.15rem system-ui,sans-serif;box-shadow:none}
+.steps li::before{content:counter(s);width:44px;height:44px;border-radius:50%;background:#c8442f;color:#fff;display:grid;place-items:center;font:800 1.15rem system-ui,sans-serif;box-shadow:none}
 .steps li>div{min-width:0}.steps li{align-content:start}
 .steps b{display:block;color:var(--navy);font-size:1.05rem;margin-bottom:4px;text-wrap:balance}.steps span{display:block;color:var(--mute);font-size:.95rem}
 /* pricing */
@@ -181,7 +181,7 @@ section>.wrap>h2::after{display:none}
 .card h3{font-weight:800;font-size:1rem;margin-bottom:.35em}.card p{font-size:.92rem}
 /* flow: bare columns with small green numbers */
 .steps li{background:none;border:0;box-shadow:none;padding:0;grid-template-columns:auto 1fr;gap:12px;border-radius:0}
-.steps li::before{width:28px;height:28px;font-size:.9rem;background:var(--accent);color:#1f3a5f;box-shadow:none}
+.steps li::before{width:28px;height:28px;font-size:.9rem;background:#c8442f;color:#fff;box-shadow:none}
 .steps b{font-size:1rem;font-weight:800;margin-bottom:4px}.steps span{font-size:.9rem;line-height:1.55}
 @media(min-width:760px){.steps{gap:20px}.steps li{grid-template-columns:auto 1fr;padding:0;gap:12px}.steps li::before{margin-bottom:0}.steps li:not(:last-child)::after{display:none}}
 .btn{box-shadow:0 1px 2px rgba(31,58,95,.04),0 4px 16px rgba(31,58,95,.06)}
@@ -215,6 +215,12 @@ section>.wrap>h2::after{display:none}
 .ptile b{font-size:clamp(1.55rem,2.6vw,2.05rem);white-space:nowrap;margin-top:8px}
 .ptile.best{padding-top:34px}
 @media(max-width:759px){.ptile small{min-height:0}.ptile:last-child{grid-column:1/-1}.ptile.best{grid-column:1/-1}}
+
+.tabs{display:flex;gap:8px;justify-content:center;margin:0 0 22px}
+.tabs button{font:700 .95rem system-ui,sans-serif;padding:10px 26px;min-height:44px;border-radius:999px;border:1.5px solid #1f3a5f;background:#fff;color:#1f3a5f;cursor:pointer}
+.tabs button[aria-selected=true]{background:#1f3a5f;color:#fff}
+.hero .herotag{font-weight:700;color:#fff;font-size:1.12rem;margin:0 0 14px;max-width:30em}
+#okBackBox{margin:18px 0 6px}#okBackBox a{color:#1f3a5f;font-weight:700}
 </style>
 </head>
 <body>
@@ -227,6 +233,7 @@ section>.wrap>h2::after{display:none}
 <main id="top">
 <section class="hero"><svg class="hx" viewBox="0 0 1440 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><defs><pattern id="hx-d" width="32" height="32" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="rgba(255,255,255,.06)"/></pattern><radialGradient id="hx-b"><stop offset="0" stop-color="#b8c6d8" stop-opacity=".30"/><stop offset="1" stop-color="#b8c6d8" stop-opacity="0"/></radialGradient><radialGradient id="hx-g"><stop offset="0" stop-color="#ffffff" stop-opacity=".30"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></radialGradient></defs><rect width="1440" height="800" fill="url(#hx-d)"/><circle cx="220" cy="180" r="280" fill="url(#hx-b)"/><circle cx="1240" cy="620" r="300" fill="url(#hx-g)"/><g fill="none" stroke="rgba(255,255,255,.08)"><circle cx="1280" cy="120" r="200"/><circle cx="1280" cy="120" r="140"/><circle cx="1280" cy="120" r="80"/><circle cx="160" cy="700" r="140"/><circle cx="160" cy="700" r="80"/></g><path id="hx-p" d="M-40 680Q500 520 820 440T1500 180" fill="none" stroke="rgba(255,255,255,.2)" stroke-width="1.5" stroke-dasharray="3 7"/><path d="M-40 680Q500 520 820 440T1500 180" fill="none" stroke="#ffffff" stroke-opacity=".7" stroke-width="2" stroke-dasharray="80 800" stroke-linecap="round"><animate attributeName="stroke-dashoffset" from="0" to="-1800" dur="9s" repeatCount="indefinite"/></path><g fill="#ffffff"><circle cx="240" cy="560" r="4"/><circle cx="820" cy="440" r="5"/><circle cx="1320" cy="260" r="4"/></g><g><path fill="#fff" fill-opacity=".9" d="M18 0c0-2-2-3-4-3H4L-6-15h-5l5 12h-8l-4-5h-4l3 8-3 8h4l4-5h8l-5 12h5L4 3h10c2 0 4-1 4-3z"/><animateMotion dur="9s" repeatCount="indefinite" rotate="auto"><mpath href="#hx-p"/></animateMotion></g></svg><div class="wrap">
   <h1 data-i18n="hero_h"></h1>
+  <p class="herotag" data-i18n="hero_both"></p>
   <p data-i18n="hero_p"></p>
   <div class="route" aria-hidden="true"><span>KIX</span><i></i><span data-i18n="route_b"></span></div>
   <ul class="trust"><li data-i18n="trust1"></li><li data-i18n="trust2"></li><li data-i18n="trust3"></li></ul>
@@ -248,11 +255,18 @@ section>.wrap>h2::after{display:none}
 
 <section class="alt"><div class="wrap">
   <h2 data-i18n="how_h"></h2>
-  <ol class="steps">
+  <div class="tabs" role="tablist"><button type="button" role="tab" id="tabArr" aria-selected="true" aria-controls="stepsArr" data-i18n="tab_arr"></button><button type="button" role="tab" id="tabDep" aria-selected="false" aria-controls="stepsDep" data-i18n="tab_dep"></button></div>
+  <ol class="steps" id="stepsArr" role="tabpanel">
     <li><div><b data-i18n="s1_h"></b><span data-i18n="s1_p"></span></div></li>
     <li><div><b data-i18n="s2_h"></b><span data-i18n="s2_p"></span></div></li>
     <li><div><b data-i18n="s3_h"></b><span data-i18n="s3_p"></span></div></li>
     <li><div><b data-i18n="s4_h"></b><span data-i18n="s4_p"></span></div></li>
+  </ol>
+  <ol class="steps hide" id="stepsDep" role="tabpanel">
+    <li><div><b data-i18n="s1_h"></b><span data-i18n="d1_p"></span></div></li>
+    <li><div><b data-i18n="s2_h"></b><span data-i18n="s2_p"></span></div></li>
+    <li><div><b data-i18n="d3_h"></b><span data-i18n="d3_p"></span></div></li>
+    <li><div><b data-i18n="d4_h"></b><span data-i18n="d4_p"></span></div></li>
   </ol>
   <p class="note c" data-i18n="how_note"></p>
 </div></section>
@@ -268,11 +282,21 @@ section>.wrap>h2::after{display:none}
   <form id="f" novalidate autocomplete="on">
     <div class="step on" data-step="1">
       <h3 class="sh" id="sh1" tabindex="-1" data-i18n="st1"></h3>
+      <fieldset class="dm" id="g-trip"><legend data-i18n="trip_h"></legend><label class="dmo"><input type="radio" name="trip" value="arrival" checked><span><b data-i18n="trip_arr"></b><small data-i18n="trip_arr_s"></small></span></label><label class="dmo"><input type="radio" name="trip" value="departure"><span><b data-i18n="trip_dep"></b><small data-i18n="trip_dep_s"></small></span></label></fieldset>
+      <div id="arrBox">
       <div class="row">
       <div class="f"><label for="date" data-i18n="f_date"></label><input id="date" type="date" required><p class="note" data-i18n="cutoff_p"></p><p class="err" id="e-date" role="alert"></p><div class="msg info hide" id="near"><span data-i18n="cutoff_hit"></span><br><a class="btn sec sm" id="nearWa" target="_blank" rel="noopener" data-i18n="consult_btn"></a></div></div>
       <div class="f"><label for="time" data-i18n="f_time"></label><input id="time" type="time" required><p class="note" data-i18n="f_time_note"></p><p class="err" id="e-time" role="alert"></p></div>
       </div>
       <div class="f"><label for="flight" data-i18n="f_flight_opt"></label><input id="flight" autocapitalize="characters" autocomplete="off" placeholder="JL123 / KE721 / MM102"><p class="note" data-i18n="f_flight_note"></p><p class="err" id="e-flight" role="alert"></p></div>
+      </div>
+      <div id="depBox" class="hide">
+      <div class="row">
+      <div class="f"><label for="ddate" data-i18n="f_ddate"></label><input id="ddate" type="date"><p class="note" data-i18n="cutoff_p"></p><p class="err" id="e-ddate" role="alert"></p><div class="msg info hide" id="dnear"><span data-i18n="cutoff_hit"></span><br><a class="btn sec sm" id="dnearWa" target="_blank" rel="noopener" data-i18n="consult_btn"></a></div></div>
+      <div class="f"><label for="dtime" data-i18n="f_dtime"></label><input id="dtime" type="time"><p class="note" data-i18n="f_dtime_note"></p><p class="err" id="e-dtime" role="alert"></p></div>
+      </div>
+      <div class="f"><label for="dflight" data-i18n="f_flight_opt"></label><input id="dflight" autocapitalize="characters" autocomplete="off" placeholder="JL124 / KE722 / MM103"><p class="note" data-i18n="f_dflight_note"></p><p class="err" id="e-dflight" role="alert"></p></div>
+      </div>
     </div>
 
     <div class="step" data-step="2">
@@ -285,9 +309,10 @@ section>.wrap>h2::after{display:none}
       <div class="f"><label for="aname" data-i18n="f_aname"></label><input id="aname" maxlength="100" required><p class="err" id="e-aname" role="alert"></p></div>
       <div class="f"><label for="addr" data-i18n="f_addr_opt"></label><textarea id="addr" maxlength="300"></textarea><p class="note" data-i18n="f_addr_note"></p><p class="err" id="e-addr" role="alert"></p></div>
       <div class="f chk" id="osakaRow"><input type="checkbox" id="osaka"><label for="osaka" data-i18n="f_osaka"></label></div><p class="err" id="e-osaka" role="alert"></p>
-      <div class="f chk" id="permitRow"><input type="checkbox" id="permit"><label for="permit" data-i18n="f_permit"></label></div><p class="err" id="e-permit" role="alert"></p>
-      <div class="f"><label for="method" data-i18n="f_method"></label><select id="method"><option value="door" data-i18n="m_door"></option><option value="frontdesk" data-i18n="m_front"></option><option value="other" data-i18n="m_other"></option></select><p class="note" data-i18n="m_front_note"></p></div>
-      <div class="f"><label for="tw" data-i18n="tw_h"></label><select id="tw"></select><p class="note" id="twNote" role="status"></p><p class="note" id="twStatic"></p><p class="err" id="e-tw" role="alert"></p></div>
+      <div class="f chk" id="permitRow"><input type="checkbox" id="permit"><label for="permit" id="permitL" data-i18n="f_permit"></label></div><p class="err" id="e-permit" role="alert"></p>
+      <div id="depRows" class="hide"><div class="f"><label for="cotime" data-i18n="f_cotime"></label><input id="cotime" type="time"><p class="note" data-i18n="f_cotime_note"></p><p class="err" id="e-cotime" role="alert"></p></div><div class="f"><label for="dhand" data-i18n="f_dhand"></label><select id="dhand"><option value="frontdesk" data-i18n="dh_front"></option><option value="host" data-i18n="dh_host"></option><option value="direct" data-i18n="dh_direct"></option><option value="other" data-i18n="dh_other"></option></select><p class="note" data-i18n="dep_note"></p></div><p class="note" data-i18n="ret_note"></p><div class="msg info hide" id="depInq"><span data-i18n="dep_inq"></span></div></div>
+      <div class="f" id="rowMethod"><label for="method" data-i18n="f_method"></label><select id="method"><option value="door" data-i18n="m_door"></option><option value="frontdesk" data-i18n="m_front"></option><option value="other" data-i18n="m_other"></option></select><p class="note" data-i18n="m_front_note"></p></div>
+      <div class="f" id="rowTw"><label for="tw" data-i18n="tw_h"></label><select id="tw"></select><p class="note" id="twNote" role="status"></p><p class="note" id="twStatic"></p><p class="err" id="e-tw" role="alert"></p></div>
       </div>
       <div id="boxAlt" class="hide">
         <div class="msg info" id="altNote"></div>
@@ -299,10 +324,10 @@ section>.wrap>h2::after{display:none}
 
     <div class="step" data-step="3">
       <h3 class="sh" id="sh3" tabindex="-1" data-i18n="st3"></h3>
-      <div class="f"><label for="name" data-i18n="f_name_opt"></label><input id="name" autocomplete="name" maxlength="100"><p class="err" id="e-name" role="alert"></p></div>
+      <div class="f"><label for="name" data-i18n="f_name"></label><input id="name" autocomplete="name" maxlength="100"><p class="note" data-i18n="f_name_note"></p><p class="err" id="e-name" role="alert"></p></div>
       <p class="note" data-i18n="f_contact_note"></p>
-      <div class="f"><label for="wa" data-i18n="f_wa_opt"></label><input id="wa" type="tel" autocomplete="tel" placeholder="+1 555 123 4567"><p class="err" id="e-wa" role="alert"></p></div>
-      <div class="f"><label for="line" data-i18n="f_line_opt"></label><input id="line" maxlength="60" autocomplete="off"></div>
+      <div class="f"><label for="wa" data-i18n="f_wa"></label><input id="wa" type="tel" autocomplete="tel" placeholder="+1 555 123 4567"><p class="err" id="e-wa" role="alert"></p></div>
+      <div class="f"><label for="line" data-i18n="f_line"></label><input id="line" maxlength="60" autocomplete="off"></div>
       <div class="f"><label for="email" data-i18n="f_email"></label><input id="email" type="email" autocomplete="email" maxlength="200" required><p class="err" id="e-email" role="alert"></p></div>
       <p class="err" id="e-contact" role="alert"></p>
       <div class="f"><label for="notes" data-i18n="f_notes"></label><textarea id="notes" maxlength="500"></textarea></div>
@@ -321,7 +346,7 @@ section>.wrap>h2::after{display:none}
   </form>
   </div>
 
-  <div id="done" tabindex="-1"><div class="msg ok"><h3 id="okH" data-i18n="ok_h"></h3><p><span id="okP" data-i18n="ok_p"></span> <b id="rid"></b></p></div><div class="msg info" id="okNext"><b data-i18n="ok_next_h"></b><p data-i18n="ok_next_p"></p><a class="btn" id="okWa" target="_blank" rel="noopener" data-i18n="ok_wa"></a></div><button class="btn sec" id="again" type="button" data-i18n="b_new"></button></div>
+  <div id="done" tabindex="-1"><div class="msg ok"><h3 id="okH" data-i18n="ok_h"></h3><p><span id="okP" data-i18n="ok_p"></span> <b id="rid"></b></p></div><div class="msg info" id="okNext"><b data-i18n="ok_next_h"></b><p data-i18n="ok_next_p"></p><a class="btn" id="okWa" target="_blank" rel="noopener" data-i18n="ok_wa"></a></div><p class="note c" id="okBackBox"><span data-i18n="ok_back"></span> <a href="#book" id="okBack" data-i18n="ok_back_l"></a></p><button class="btn sec" id="again" type="button" data-i18n="b_new"></button></div>
 </div></section>
 
 <section id="faq"><div class="wrap"><h2 data-i18n="faq_h"></h2><div id="faqList"></div></div></section>
@@ -359,6 +384,8 @@ const CONFIG = {
   email: "jline2024@icloud.com",      // e.g. "info@example.com"
   endpoint: "https://script.google.com/macros/s/AKfycbwBZf3SXrmy4svMhqnxAVtv2wn81WgJxtM2TRtIlp8Bh5Flwh0QgrCanP47A5fjQFlJ/exec",   // Google Apps Script Web app URL (ends with /exec)
   oneBag: 7500, twoBags: 10000, additionalBag: 2500, maxBags: 6, maxTravelers: 20,
+  depLeadMin: 240,   // departures: minimum minutes from check-out to flight departure for a standard booking
+  returnBeforeMin: 150,   // bags are handed back at KIX this many minutes before departure
   leadHours: 4,      // preferred time window must start this many hours after arrival
   cutoffDays:1,     // normal bookings close this many days before arrival (Japan time)
   windowFee: 1500,   // per booking, not per bag
@@ -387,7 +414,7 @@ const i18n = {
 "cta": "Book Your Luggage Delivery",
 "trust1": "Registered Light Cargo Transport Operator",
 "trust2": "Same-day delivery from KIX to Osaka City",
-"trust3": "Photo or video on delivery, where possible",
+"trust3": "Photos at pickup and delivery",
 "hero_price": "2 bags ¥10,000 · +¥2,500 per extra bag · tax incl.",
 "hero_target": "Same-day delivery, usually within about 3 hours of pickup.",
 "hero_launch": "Launch offer: the first 10 bookings get ¥2,000 off for an honest review.",
@@ -397,7 +424,7 @@ const i18n = {
 "w2_h": "Made for stays that can't hold your bags",
 "w2_p": "Airbnbs, private rentals, self-check-in stays and guesthouses often can't take luggage before check-in. I deliver to them in Osaka City at the standard price. Hotels are welcome too.",
 "w3_h": "Clear prices, clear rules",
-"w3_p": "1 bag ¥7,500, 2 bags ¥10,000, then +¥2,500 for each bag from the 3rd (tax included). The booking deadline and what I can't carry are shown before you send a request.",
+"w3_p": "1 bag ¥7,500, 2 bags ¥10,000, then +¥2,500 for each bag from the 3rd (tax included). The booking deadline and what I can't carry are shown before you send a request. Same rates for arrivals and departures.",
 "w4_h": "One person, start to finish",
 "w4_p": "I'm Tatsuya. I'll meet you at KIX and deliver your bags myself — no hand-offs, no call centre. Message me directly on WhatsApp anytime.",
 "how_h": "How It Works",
@@ -411,7 +438,7 @@ const i18n = {
 "s4_p": "I take your bags to your accommodation in Osaka City, or do the handover we agreed on. I'll send a photo or video when it's done, where possible.",
 "book_h": "Book Your Luggage Delivery",
 "book_sub": "Nothing is charged until I confirm.",
-"st1": "Arrival Details",
+"st1": "Your trip",
 "st2": "Luggage & Destination",
 "st3": "Contact & Confirmation",
 "f_date": "Arrival date",
@@ -442,7 +469,7 @@ const i18n = {
 "f_place": "Drop-off place",
 "f_dnote": "Notes for hand-over",
 "f_name": "Full name",
-"f_contact_note": "Email is required. WhatsApp or LINE is optional, if you'd like to chat there.",
+"f_contact_note": "Email is required. Please also give a WhatsApp number or a LINE ID (one is enough), so we can reach each other at KIX.",
 "f_wa": "WhatsApp number",
 "f_line": "LINE ID",
 "f_email": "Email address",
@@ -459,7 +486,7 @@ const i18n = {
 "e_flight": "Enter a flight number like JL123.",
 "e_qty": "Add at least 1 bag (up to 6).",
 "e_pax": "Enter 1 to 20 travelers.",
-"e_contact": "Enter at least one: WhatsApp, LINE ID or email.",
+"e_contact": "Please enter a WhatsApp number or a LINE ID.",
 "e_email": "Enter a valid email address.",
 "e_wa": "Enter a valid phone number, e.g. +1 555 123 4567.",
 "e_agree": "Please check this box to continue.",
@@ -486,9 +513,9 @@ const i18n = {
 "q5": "Is my booking confirmed immediately?",
 "a5": "After you send a request, I check availability and confirm within 12 hours.",
 "q7": "Until when can I book?",
-"a7": "Standard bookings are open until the day before arrival (Japan time). For a same-day arrival, send an inquiry through the form or message me on WhatsApp. Availability isn't guaranteed.",
+"a7": "Standard bookings are open until the day before arrival or departure (Japan time). For a same-day arrival, send an inquiry through the form or message me on WhatsApp. Availability isn't guaranteed.",
 "q8": "How much does it cost?",
-"a8": "1 bag ¥7,500; 2 bags ¥10,000; from the 3rd bag +¥2,500 each (tax included), up to 6 bags. Standard same-day delivery is included. An optional preferred two-hour window is +¥1,500 per booking. Outside Osaka City (e.g. Kyoto): from ¥12,000, quoted individually.",
+"a8": "1 bag ¥7,500; 2 bags ¥10,000; from the 3rd bag +¥2,500 each (tax included), up to 6 bags. Standard same-day delivery is included. An optional preferred two-hour window is +¥1,500 per booking. Outside Osaka City (e.g. Kyoto): from ¥12,000, quoted individually. Arrivals and departures cost the same.",
 "q9": "When do I pay?",
 "a9": "Not when you send a request. Before I confirm, I'll send you the price and delivery details, and you pay only after you agree.",
 "q10": "What luggage cannot be transported?",
@@ -505,7 +532,7 @@ const i18n = {
 "priv_h": "Privacy Policy",
 "priv_b": "We collect the details you enter only to arrange, deliver and support your luggage request.\nThey are saved in a private Google Sheets spreadsheet managed by the operator. We don't delete records automatically. Ask us if you want yours corrected or deleted.\nThis form does not ask for building PINs or lockbox codes. If one is needed for delivery, we will ask you separately after your booking is confirmed.\nWe don't sell your data. This text is provisional and will be updated.",
 "terms_h": "Terms of Service",
-"terms_b": "Operator: Jline. Registered light cargo transport operator.\nArea: Standard pricing applies to accommodation in Osaka City. Other destinations and custom arrangements are individual inquiries with no guarantee. Outside Osaka City (e.g. Kyoto) starts at ¥12,000 and is quoted individually.\nBooking: Standard requests are accepted until the day before arrival (Japan time). A same-day arrival is handled as an individual inquiry. After a request, we check availability and confirm within 12 hours. A request is not a confirmed booking until we confirm.\nConfirmation: Before we confirm, we send you the price and delivery details, and you pay only after you agree.\nPrice: 1 bag ¥7,500; 2 bags ¥10,000; from the 3rd bag +¥2,500 each (tax included), up to 6 bags. Optional preferred two-hour window: +¥1,500 per booking, subject to confirmation.\nLaunch offer: the first 10 bookings get ¥2,000 off in exchange for an honest review. The discount is applied when we confirm your booking.\nDelivery timing: Same-day delivery is our target, not a guarantee. It depends on your flight, our schedule, traffic, weather, pickup and accommodation conditions.\nBaggage: Maximum 160 cm (length + width + height) and 25 kg per bag. Oversized or overweight items need prior consultation. Please lock your suitcase. We cannot carry cash, passports or essential travel documents, jewelry or precious metals, laptops, cameras or sensitive electronics, fragile valuables such as glass bottles, hazardous items, or anything prohibited by law, transport conditions or insurance terms.\nUnattended delivery: Subject to accommodation rules and prior agreement. Entry into a locked building or room is not guaranteed. If access fails, we will contact you and try to arrange an agreed alternative.\nAccidents and damage: Handled under the applicable light cargo transport terms and the coverage and conditions of the insurance we hold.\nPayment: Collected only after the operation is confirmed: cash in yen, or an online payment link if available.\nThis text is provisional and will be updated.",
+"terms_b": "Operator: Jline. Registered light cargo transport operator.\nArea: Standard pricing applies to accommodation in Osaka City. Other destinations and custom arrangements are individual inquiries with no guarantee. Outside Osaka City (e.g. Kyoto) starts at ¥12,000 and is quoted individually.\nBooking: Standard requests are accepted until the day before arrival (Japan time). A same-day arrival is handled as an individual inquiry. After a request, we check availability and confirm within 12 hours. A request is not a confirmed booking until we confirm.\nDeparture: Your bags are picked up at your accommodation in Osaka City and handed back in the KIX departures lobby up to 2 hours 30 minutes before departure (the confirmation email gives the spot). Rooms are not entered; the handover must be arranged with your host in advance. If the time between check-out and departure is too short, the request is handled as an individual inquiry. The preferred time window applies to arrivals only.\nConfirmation: Before we confirm, we send you the price and delivery details, and you pay only after you agree.\nPrice: 1 bag ¥7,500; 2 bags ¥10,000; from the 3rd bag +¥2,500 each (tax included), up to 6 bags. Optional preferred two-hour window: +¥1,500 per booking, subject to confirmation.\nLaunch offer: the first 10 bookings get ¥2,000 off in exchange for an honest review. The discount is applied when we confirm your booking.\nDelivery timing: Same-day delivery is our target, not a guarantee. It depends on your flight, our schedule, traffic, weather, pickup and accommodation conditions.\nBaggage: Maximum 160 cm (length + width + height) and 25 kg per bag. Oversized or overweight items need prior consultation. Please lock your suitcase. We cannot carry cash, passports or essential travel documents, jewelry or precious metals, laptops, cameras or sensitive electronics, fragile valuables such as glass bottles, hazardous items, or anything prohibited by law, transport conditions or insurance terms.\nUnattended delivery: Subject to accommodation rules and prior agreement. Entry into a locked building or room is not guaranteed. If access fails, we will contact you and try to arrange an agreed alternative.\nAccidents and damage: Handled under the applicable light cargo transport terms and the coverage and conditions of the insurance we hold.\nPayment: Collected only after the operation is confirmed: cash in yen, or an online payment link if available.\nThis text is provisional and will be updated.",
 "op_h": "Operator information",
 "op_trade": "Trade name",
 "op_biz": "Business",
@@ -522,7 +549,7 @@ const i18n = {
 "price_h": "Simple, transparent pricing",
 "u1": "bag",
 "un": "bags",
-"price_note": "Tax included · up to 6 bags · standard same-day delivery included",
+"price_note": "Tax included · up to 6 bags · same rates for arrivals and departures",
 "route_b": "Osaka",
 "pr1": "1 bag",
 "pr2": "3rd bag onward (each)",
@@ -551,7 +578,7 @@ const i18n = {
 "ok_wa": "Send photos on WhatsApp",
 "q12": "Can you deliver outside Osaka City?",
 "a12": "Standard pricing covers accommodation in Osaka City. Other destinations, such as Kyoto, are individual inquiries with a separate price, if feasible. Please send an inquiry or message me on WhatsApp first.",
-"how_note": "Standard requests are open until the day before arrival (Japan time); a same-day arrival is an individual inquiry. You pay only after you agree to the price and details.",
+"how_note": "Standard requests are open until the day before arrival or departure (Japan time); a same-day arrival is an individual inquiry. You pay only after you agree to the price and details.",
 "pr3": "Preferred 2-hour window (per booking)",
 "out_area": "Outside Osaka City (e.g. Kyoto): from ¥12,000, quoted individually.",
 "ex2": "Family of 4, 4 suitcases → ¥15,000 (¥3,750 per person)",
@@ -560,8 +587,8 @@ const i18n = {
 "pr_pop": "Best value",
 "pr_base": "2 bags (base price)",
 "price_custom": "Time windows are confirmed together with your booking.",
-"cutoff_p": "Standard bookings are open until the day before arrival (Japan time). A same-day arrival can still be sent as an inquiry.",
-"cutoff_hit": "This date is past the standard booking deadline (the day before arrival). You can send an inquiry, or message me on WhatsApp for a quicker reply.",
+"cutoff_p": "Standard bookings are open until the day before arrival or departure (Japan time). A same-day arrival can still be sent as an inquiry.",
+"cutoff_hit": "This date is past the standard booking deadline (the day before arrival or departure). You can send an inquiry, or message me on WhatsApp for a quicker reply.",
 "svc_h": "What do you need?",
 "xn_h": "Notes (optional)",
 "xt_h": "Preferred time (optional)",
@@ -617,6 +644,41 @@ const i18n = {
 "a14": "I'm just starting out, and I'd love honest feedback from my first guests.",
 "q15": "How do I find you?",
 "a15": "I'll be waiting at KIX holding a sign with your name on it. If you can't spot me, message me on WhatsApp and I'll guide you over.",
+"trip_h": "What do you need?",
+"trip_arr": "Arriving at KIX",
+"trip_arr_s": "KIX → your stay. I deliver your bags to your accommodation.",
+"trip_dep": "Leaving from KIX",
+"trip_dep_s": "Your stay → KIX. I pick up your bags at your stay and hand them back at KIX.",
+"f_ddate": "Departure date",
+"f_dtime": "Departure time",
+"f_dtime_note": "Your flight's departure time.",
+"f_dflight_note": "Optional. I use it to keep track of your departure.",
+"f_cotime": "Check-out time",
+"f_cotime_note": "When your bags are ready for pickup at your stay.",
+"f_dhand": "Handover at your stay",
+"dh_front": "Front desk / reception",
+"dh_host": "Left with the host",
+"dh_direct": "Hand over to me directly",
+"dh_other": "Other (let's talk)",
+"dep_note": "I can't go into rooms. Please arrange the handover with your host beforehand.",
+"ret_note": "At KIX I hand your bags back in the departures lobby, up to 2 hours 30 minutes before your flight. The confirmation email tells you exactly where.",
+"dep_inq": "Your check-out and flight times are close, or the handover needs a talk, so I'll check it with you first. It will be sent as an inquiry.",
+"f_permit_d": "I've confirmed with the accommodation or host how my bags will be handed over for pickup.",
+"f_name_note": "I'll write it on the sign I hold at KIX.",
+"hero_both": "Arriving or leaving — I carry your bags both ways.",
+"tab_arr": "Arriving",
+"tab_dep": "Leaving",
+"d1_p": "Fill in the booking form and choose Leaving from KIX. Standard requests are open until the day before you leave.",
+"d3_h": "I pick up your bags",
+"d3_p": "I collect them from your accommodation in Osaka City, using the handover you arranged with your host or the front desk.",
+"d4_h": "Handed back at KIX",
+"d4_p": "I meet you in the departures lobby up to 2 hours 30 minutes before your flight. The confirmation email tells you exactly where.",
+"q16": "Can you take my bags from my stay to the airport?",
+"a16": "Yes. Choose \"Leaving from KIX\" in the booking form. I pick up your bags at your accommodation in Osaka City and hand them back in the KIX departures lobby, up to 2 hours 30 minutes before your flight. The confirmation email tells you exactly where. The rates are the same as for arrivals.",
+"q17": "How does pickup from an unmanned stay work?",
+"a17": "I can't go into rooms, so please arrange the handover with your host beforehand, for example leaving the bags at the front desk or with the host. Tell me how you arranged it in the form, and I'll confirm before anything is final. If it can't be arranged, I'll contact you.",
+"ok_back": "Need a ride for your bags on the way back too?",
+"ok_back_l": "Book a departure as well.",
 },
 "ja": {
 "nav_book": "予約する",
@@ -638,7 +700,7 @@ const i18n = {
 "cta": "荷物配送を予約する",
 "trust1": "貨物軽自動車運送事業 届出済",
 "trust2": "KIXから大阪市内へ、当日お届け",
-"trust3": "お届け時の写真・動画(可能な場合)",
+"trust3": "お預かり時とお届け時の写真",
 "hero_price": "2個 ¥10,000(基本料金)・3個目から1個 +¥2,500・税込",
 "hero_target": "当日お届け(通常、お預かりから約3時間が目安)",
 "hero_launch": "オープン記念:先着10件のご予約は、正直なレビューと引き換えに¥2,000引き。",
@@ -648,7 +710,7 @@ const i18n = {
 "w2_h": "荷物を預かれない宿のためのサービス",
 "w2_p": "Airbnb・民泊・無人の宿・ゲストハウスは、チェックイン前の荷物預かりに対応していないことがあります。大阪市内のそうした宿へ、定額料金でお届けします。ホテルも利用できます。",
 "w3_h": "わかりやすい料金とルール",
-"w3_p": "1個 ¥7,500、2個 ¥10,000、3個目から1個につき +¥2,500(税込)。受付期限と運べないものは、依頼を送る前に確認できます。",
+"w3_p": "1個 ¥7,500、2個 ¥10,000、3個目から1個につき +¥2,500(税込)。受付期限と運べないものは、依頼を送る前に確認できます。到着も出発も、同じ料金です。",
 "w4_h": "最初から最後まで、同じ1人が担当",
 "w4_p": "運営者の東條達也です。KIXでお会いし、そのまま私が宿までお届けします。途中で人が変わることはありません。連絡はWhatsAppで私に直接どうぞ。",
 "how_h": "ご利用の流れ",
@@ -662,7 +724,7 @@ const i18n = {
 "s4_p": "大阪市内の宿までお届けします。事前に決めた別の受け渡し方法にも対応します。可能な場合は、完了時に写真か動画をお送りします。",
 "book_h": "荷物配送を予約する",
 "book_sub": "確定するまで、お支払いは発生しません。",
-"st1": "到着情報",
+"st1": "ご利用の日時",
 "st2": "荷物・届け先",
 "st3": "連絡先・確認",
 "f_date": "到着日",
@@ -693,7 +755,7 @@ const i18n = {
 "f_place": "置き場所",
 "f_dnote": "受け渡しに関する備考",
 "f_name": "お名前",
-"f_contact_note": "メールアドレスは必須です。WhatsApp・LINEは、そちらでやり取りしたい場合のみご記入ください。",
+"f_contact_note": "メールアドレスは必須です。KIXで連絡を取り合うため、WhatsAppかLINEのどちらか1つも必ずご記入ください。",
 "f_wa": "WhatsApp番号",
 "f_line": "LINE ID",
 "f_email": "メールアドレス",
@@ -710,7 +772,7 @@ const i18n = {
 "e_flight": "JL123のような便名を入力してください。",
 "e_qty": "1個以上(最大6個)選んでください。",
 "e_pax": "1〜20名で入力してください。",
-"e_contact": "WhatsApp、LINE ID、メールのいずれか1つ以上を入力してください。",
+"e_contact": "WhatsAppかLINE IDのどちらかを入力してください。",
 "e_email": "メールアドレスの形式が正しくありません。",
 "e_wa": "電話番号の形式が正しくありません(例:+81 90 1234 5678)。",
 "e_agree": "チェックをお願いします。",
@@ -737,9 +799,9 @@ const i18n = {
 "q5": "予約はすぐ確定しますか?",
 "a5": "リクエスト後、空き状況を確認し、12時間以内に確定をご連絡します。",
 "q7": "いつまで予約できますか?",
-"a7": "通常のご予約は、到着日の前日まで(日本時間)です。当日のご到着は、フォームまたはWhatsAppから個別にご相談ください。お受けできるとは限りません。",
+"a7": "通常のご予約は、到着日・出発日の前日まで(日本時間)です。当日のご到着は、フォームまたはWhatsAppから個別にご相談ください。お受けできるとは限りません。",
 "q8": "料金はいくらですか?",
-"a8": "1個 ¥7,500、2個 ¥10,000、3個目から1個につき +¥2,500(税込)、最大6個までです。標準の当日お届けは料金に含まれます。時間帯の指定(2時間枠)は、1予約につき+¥1,500です。大阪市外(京都など)は¥12,000から、個別にお見積りします。",
+"a8": "1個 ¥7,500、2個 ¥10,000、3個目から1個につき +¥2,500(税込)、最大6個までです。標準の当日お届けは料金に含まれます。時間帯の指定(2時間枠)は、1予約につき+¥1,500です。大阪市外(京都など)は¥12,000から、個別にお見積りします。到着も出発も同じ料金です。",
 "q9": "支払いはいつですか?",
 "a9": "リクエストの送信時にはかかりません。確定の前に料金と配送内容をお送りし、ご同意いただいてからのお支払いです。",
 "q10": "運べない荷物はありますか?",
@@ -756,7 +818,7 @@ const i18n = {
 "priv_h": "プライバシーポリシー",
 "priv_b": "ご入力いただいた情報は、荷物のご依頼の手配・お届け・サポートの目的にのみ使用します。\n運営者が管理する非公開のGoogleスプレッドシートに保存します。記録を自動で削除することはありません。訂正・削除をご希望の場合は、ご連絡ください。\nこのフォームでは、建物の暗証番号やキーボックスの番号はお聞きしません。配送に必要な場合のみ、予約の確定後に別途ご連絡します。\n第三者に販売することはありません。この内容は暫定版で、今後更新されます。",
 "terms_h": "利用規約",
-"terms_b": "運営事業者:Jline(貨物軽自動車運送事業 届出済)\n対象エリア:定額料金は大阪市内の宿泊先が対象です。それ以外の行き先や特別な対応は、個別のご相談として承り、お受けできるとは限りません。大阪市外(京都など)は¥12,000から、個別にお見積りします。\nご予約:通常のご予約は、到着日の前日まで(日本時間)です。当日のご到着は、個別のご相談として扱います。リクエスト後、空き状況を確認し、12時間以内に確定をご連絡します。確定のご連絡までは、予約は確定していません。\n確定:確定の前に料金と配送内容をご案内し、ご同意いただいてからお支払いに進みます。\n料金:1個 ¥7,500、2個 ¥10,000、3個目から1個につき +¥2,500(税込)、最大6個まで。時間帯の指定(2時間枠)は、1予約につき+¥1,500で、確認が前提です。\nオープン記念:先着10件のご予約は、正直なレビューをお書きいただくと¥2,000引きです。割引は、予約の確定時に適用します。\nお届け時間:当日中のお届けは目標であり、お約束するものではありません。フライト、運行スケジュール、交通、天候、お預かりや宿泊先の状況によって変わります。\n荷物:1個あたり3辺の合計160cmまで、重さ25kgまで。超えるものは事前のご相談が必要です。スーツケースの鍵をおかけください。現金、パスポートなどの重要な渡航書類、貴金属、PC、カメラなどの精密機器、ガラス瓶などの壊れやすい貴重品、危険物、法令・運送条件・保険の条件で禁止されているものは、お預かりできません。\n置き配:宿泊先のルールと事前の合意が前提です。施錠された建物や部屋への立ち入りはお約束できません。入れない場合は、ご連絡のうえ、合意できる別の方法を相談します。\n事故・破損:適用される貨物軽自動車運送事業の約款、および加入している保険の補償範囲・条件に従います。\nお支払い:運行の確定後に、現地での現金(JPY)、または、ご利用できる場合はオンライン決済リンクでお支払いください。\n本規約は暫定版で、今後更新されます。",
+"terms_b": "運営事業者:Jline(貨物軽自動車運送事業 届出済)\n対象エリア:定額料金は大阪市内の宿泊先が対象です。それ以外の行き先や特別な対応は、個別のご相談として承り、お受けできるとは限りません。大阪市外(京都など)は¥12,000から、個別にお見積りします。\nご予約:通常のご予約は、到着日の前日まで(日本時間)です。当日のご到着は、個別のご相談として扱います。リクエスト後、空き状況を確認し、12時間以内に確定をご連絡します。確定のご連絡までは、予約は確定していません。\n出発(KIX行き):大阪市内の宿でお荷物をお預かりし、出発時刻の2時間30分前までに、KIXの出発ロビーでお返しします(場所は確定メールでご案内)。部屋の中には入りません。受け渡し方法は、事前にホストと決めてください。チェックアウトから出発までが短い場合は、個別のご相談として扱います。時間帯の指定は到着のみです。\n確定:確定の前に料金と配送内容をご案内し、ご同意いただいてからお支払いに進みます。\n料金:1個 ¥7,500、2個 ¥10,000、3個目から1個につき +¥2,500(税込)、最大6個まで。時間帯の指定(2時間枠)は、1予約につき+¥1,500で、確認が前提です。\nオープン記念:先着10件のご予約は、正直なレビューをお書きいただくと¥2,000引きです。割引は、予約の確定時に適用します。\nお届け時間:当日中のお届けは目標であり、お約束するものではありません。フライト、運行スケジュール、交通、天候、お預かりや宿泊先の状況によって変わります。\n荷物:1個あたり3辺の合計160cmまで、重さ25kgまで。超えるものは事前のご相談が必要です。スーツケースの鍵をおかけください。現金、パスポートなどの重要な渡航書類、貴金属、PC、カメラなどの精密機器、ガラス瓶などの壊れやすい貴重品、危険物、法令・運送条件・保険の条件で禁止されているものは、お預かりできません。\n置き配:宿泊先のルールと事前の合意が前提です。施錠された建物や部屋への立ち入りはお約束できません。入れない場合は、ご連絡のうえ、合意できる別の方法を相談します。\n事故・破損:適用される貨物軽自動車運送事業の約款、および加入している保険の補償範囲・条件に従います。\nお支払い:運行の確定後に、現地での現金(JPY)、または、ご利用できる場合はオンライン決済リンクでお支払いください。\n本規約は暫定版で、今後更新されます。",
 "op_h": "運営者情報",
 "op_trade": "屋号",
 "op_biz": "事業",
@@ -773,7 +835,7 @@ const i18n = {
 "price_h": "わかりやすい料金",
 "u1": "個",
 "un": "個",
-"price_note": "税込・最大6個まで・標準の当日お届けは料金に含まれます",
+"price_note": "税込・最大6個まで・到着も出発も同じ料金です",
 "route_b": "大阪",
 "pr1": "1個",
 "pr2": "3個目から(1個につき)",
@@ -802,7 +864,7 @@ const i18n = {
 "ok_wa": "WhatsAppで写真を送る",
 "q12": "大阪市外にも届けてもらえますか?",
 "a12": "定額料金は大阪市内の宿が対象です。京都など、ほかの行き先は個別のご相談で、対応できる場合のみ別料金でご案内します。先にご相談フォームかWhatsAppでお問い合わせください。",
-"how_note": "通常のご予約は到着日の前日まで(日本時間)。当日のご到着は個別のご相談です。お支払いは、料金と内容にご同意いただいたあとです。",
+"how_note": "通常のご予約は到着日・出発日の前日まで(日本時間)。当日のご到着は個別のご相談です。お支払いは、料金と内容にご同意いただいたあとです。",
 "pr3": "お届け時間帯の指定(1予約につき)",
 "out_area": "大阪市外(京都など):¥12,000〜、個別にお見積りします。",
 "ex2": "4人家族・スーツケース4個 → ¥15,000(1人あたり¥3,750)",
@@ -811,7 +873,7 @@ const i18n = {
 "pr_pop": "お得",
 "pr_base": "2個(基本料金)",
 "price_custom": "時間帯の指定は、予約の確認時にあわせてご案内します。",
-"cutoff_p": "通常のご予約は到着日の前日まで(日本時間)です。当日のご到着も、個別のご相談として送れます。",
+"cutoff_p": "通常のご予約は到着日・出発日の前日まで(日本時間)です。当日のご到着も、個別のご相談として送れます。",
 "cutoff_hit": "この日付は、通常のご予約の期限(前日まで)を過ぎています。個別のご相談として送るか、お急ぎならWhatsAppでご連絡ください。",
 "svc_h": "ご希望の内容",
 "xn_h": "補足(任意)",
@@ -868,6 +930,41 @@ const i18n = {
 "a14": "新しく始めたサービスなので、最初に使ってくださる方から率直なご意見をいただきたいからです。",
 "q15": "どうやって見つければいいですか?",
 "a15": "お名前を書いたボードを持って、KIXでお待ちしています。見つからないときは、WhatsAppでご連絡ください。場所をご案内します。",
+"trip_h": "ご利用の内容を選んでください",
+"trip_arr": "KIXに到着",
+"trip_arr_s": "KIX → 宿。荷物を宿までお届けします。",
+"trip_dep": "KIXから出発",
+"trip_dep_s": "宿 → KIX。宿で荷物をお預かりし、KIXでお返しします。",
+"f_ddate": "出発日",
+"f_dtime": "出発時刻",
+"f_dtime_note": "フライトの出発時刻です。",
+"f_dflight_note": "任意です。出発の把握に使います。",
+"f_cotime": "チェックアウト時刻",
+"f_cotime_note": "宿で荷物をお渡しできる時刻です。",
+"f_dhand": "宿での受け渡し方法",
+"dh_front": "フロント",
+"dh_host": "ホストに預ける",
+"dh_direct": "直接手渡し",
+"dh_other": "その他(相談)",
+"dep_note": "部屋の中には入れません。受け渡し方法はホストと事前に決めてください。",
+"ret_note": "KIXでは、出発時刻の2時間30分前までに、出発ロビーでお返しします。場所は確定のメールでご案内します。",
+"dep_inq": "チェックアウトから出発までの時間が短い、または受け渡し方法の相談が必要なため、先に確認させてください。相談として送信されます。",
+"f_permit_d": "宿またはホストに、荷物の受け渡し方法を確認済みです。",
+"f_name_note": "KIXで私が持つボードに書くために必要です。",
+"hero_both": "到着でも出発でも、行きも帰りも私が荷物を運びます。",
+"tab_arr": "到着",
+"tab_dep": "出発",
+"d1_p": "予約フォームで「KIXから出発」を選んで入力します。通常のご予約は、出発日の前日まで受け付けています。",
+"d3_h": "宿でお預かり",
+"d3_p": "ホストやフロントと決めた方法で、大阪市内の宿から荷物をお預かりします。",
+"d4_h": "KIXの出発ロビーでお返し",
+"d4_p": "出発時刻の2時間30分前までに、出発ロビーでお渡しします。場所は確定のメールでご案内します。",
+"q16": "宿から空港まで、荷物を運んでもらえますか?",
+"a16": "はい。予約フォームで「KIXから出発」を選んでください。大阪市内の宿で荷物をお預かりし、出発時刻の2時間30分前までに、KIXの出発ロビーでお返しします。場所は確定のメールでご案内します。料金は到着と同じです。",
+"q17": "無人の宿での荷物のお預かりは、どうなりますか?",
+"a17": "部屋の中には入れないため、受け渡し方法はホストと事前に決めてください。たとえば、フロントやホストに荷物を預けてもらう方法があります。決めた方法をフォームに書いてもらえれば、確定の前に私が確認します。難しい場合は、ご連絡します。",
+"ok_back": "帰りも荷物を運ぶ人が必要ですか?",
+"ok_back_l": "出発の予約もする",
 },
 "ko": {
 "nav_book": "예약하기",
@@ -889,7 +986,7 @@ const i18n = {
 "cta": "짐 배송 예약하기",
 "trust1": "경형 화물 운송사업 신고 완료",
 "trust2": "KIX에서 오사카시 내까지 당일 배송",
-"trust3": "배송 후 사진·영상 전송(가능한 경우)",
+"trust3": "인수·배송 시 사진 전송",
 "hero_price": "가방 2개 ¥10,000 · 3개째부터 개당 +¥2,500 · 세금 포함",
 "hero_target": "당일 배송, 보통 인수 후 약 3시간 이내",
 "hero_launch": "오픈 기념: 선착순 10건은 솔직한 후기를 남겨 주시면 ¥2,000 할인해요.",
@@ -899,9 +996,9 @@ const i18n = {
 "w2_h": "짐을 못 맡아 주는 숙소를 위한 서비스",
 "w2_p": "에어비앤비, 민박, 무인 숙소, 게스트하우스는 체크인 전 짐 보관이 어려운 경우가 많아요. 오사카시 내 이런 숙소까지 정액 요금으로 배송해요. 호텔도 가능해요.",
 "w3_h": "요금도 규칙도 명확해요",
-"w3_p": "가방 1개 ¥7,500, 2개 ¥10,000, 3개째부터 개당 +¥2,500(세금 포함)이에요. 접수 마감과 운송할 수 없는 물품은 요청을 보내기 전에 확인할 수 있어요.",
+"w3_p": "가방 1개 ¥7,500, 2개 ¥10,000, 3개째부터 개당 +¥2,500(세금 포함)이에요. 접수 마감과 운송할 수 없는 물품은 요청을 보내기 전에 확인할 수 있어요. 도착과 출발 모두 같은 요금이에요.",
 "w4_h": "처음부터 끝까지, 한 사람이 담당해요",
-"w4_p": "운영자 타츠야(Tatsuya)예요. KIX에서 직접 만나 숙소까지 제가 직접 배송해요. 중간에 사람이 바뀌는 일은 없어요. 연락도 WhatsApp으로 저한테 바로 주세요.",
+"w4_p": "운영자 다쓰야(Tatsuya)예요. KIX에서 직접 만나 숙소까지 제가 직접 배송해요. 중간에 사람이 바뀌는 일은 없어요. 연락도 WhatsApp으로 저한테 바로 주세요.",
 "how_h": "이용 방법",
 "s1_h": "요청 보내기",
 "s1_p": "예약 양식을 작성해 주세요. 일반 예약은 도착 전날까지 받아요.",
@@ -913,7 +1010,7 @@ const i18n = {
 "s4_p": "오사카시 내 숙소까지 배송해요. 미리 정한 다른 전달 방법도 가능해요. 가능한 경우 완료 후 사진이나 영상을 보내 드려요.",
 "book_h": "짐 배송 예약하기",
 "book_sub": "확정 전에는 결제되지 않아요.",
-"st1": "도착 정보",
+"st1": "이용 일정",
 "st2": "짐과 배송지",
 "st3": "연락처와 확인",
 "f_date": "도착일",
@@ -944,7 +1041,7 @@ const i18n = {
 "f_place": "두는 장소",
 "f_dnote": "전달 시 참고 사항",
 "f_name": "성명",
-"f_contact_note": "이메일은 필수예요. WhatsApp이나 LINE은 그쪽으로 대화하고 싶을 때만 적어 주세요.",
+"f_contact_note": "이메일은 필수예요. KIX에서 서로 연락할 수 있도록 WhatsApp이나 LINE 중 하나도 꼭 적어 주세요.",
 "f_wa": "WhatsApp 번호",
 "f_line": "LINE ID",
 "f_email": "이메일 주소",
@@ -961,7 +1058,7 @@ const i18n = {
 "e_flight": "JL123과 같은 항공편명을 입력하세요.",
 "e_qty": "가방을 1개 이상(최대 6개) 선택해 주세요.",
 "e_pax": "1~20명으로 입력하세요.",
-"e_contact": "WhatsApp, LINE ID, 이메일 중 하나 이상 입력하세요.",
+"e_contact": "WhatsApp 번호나 LINE ID 중 하나를 입력해 주세요.",
 "e_email": "올바른 이메일 주소를 입력하세요.",
 "e_wa": "올바른 전화번호를 입력하세요. 예: +1 555 123 4567",
 "e_agree": "체크해 주세요.",
@@ -988,9 +1085,9 @@ const i18n = {
 "q5": "예약이 바로 확정되나요?",
 "a5": "요청을 받으면 예약 가능 여부를 확인하고 12시간 이내에 확정을 안내해 드려요.",
 "q7": "언제까지 예약할 수 있나요?",
-"a7": "일반 예약은 도착 전날까지(일본 시간) 받아요. 당일 도착은 양식이나 WhatsApp으로 개별 문의해 주세요. 수락을 보장하진 못해요.",
+"a7": "일반 예약은 도착·출발 전날까지(일본 시간) 받아요. 당일 도착은 양식이나 WhatsApp으로 개별 문의해 주세요. 수락을 보장하진 못해요.",
 "q8": "요금은 얼마인가요?",
-"a8": "가방 1개 ¥7,500, 2개 ¥10,000, 3번째부터 개당 +¥2,500(세금 포함), 최대 6개입니다. 표준 당일 배송이 포함됩니다. 희망 시간대(2시간 단위) 지정은 예약 1건당 +¥1,500입니다. 오사카시 밖(교토 등)은 ¥12,000부터 개별 견적입니다.",
+"a8": "가방 1개 ¥7,500, 2개 ¥10,000, 3번째부터 개당 +¥2,500(세금 포함), 최대 6개입니다. 표준 당일 배송이 포함됩니다. 희망 시간대(2시간 단위) 지정은 예약 1건당 +¥1,500입니다. 오사카시 밖(교토 등)은 ¥12,000부터 개별 견적입니다. 도착과 출발 요금은 같아요.",
 "q9": "결제는 언제 하나요?",
 "a9": "요청을 보낼 때는 결제하지 않아요. 확정 전에 요금과 배송 내용을 보내 드리고, 동의하신 뒤에 결제해요.",
 "q10": "운송할 수 없는 짐은?",
@@ -1007,7 +1104,7 @@ const i18n = {
 "priv_h": "개인정보 처리방침",
 "priv_b": "입력하신 정보는 짐 요청의 준비·배송·지원 목적으로만 사용합니다.\n운영자가 관리하는 비공개 Google 스프레드시트에 저장되며, 기록은 자동으로 삭제되지 않습니다. 정정이나 삭제를 원하시면 문의해 주세요.\n이 양식에서는 건물 비밀번호나 키박스 번호를 묻지 않습니다. 배송에 필요한 경우에만 예약 확정 후 별도로 연락드립니다.\n데이터를 판매하지 않습니다. 이 문구는 임시본이며 앞으로 갱신됩니다.",
 "terms_h": "이용 약관",
-"terms_b": "운영사: Jline (일본 경화물 운송사업 신고 완료).\n지역: 정액 요금은 오사카시 내 숙소가 대상입니다. 그 밖의 목적지와 특별한 대응은 개별 문의로 접수하며 수락을 보장하지 않습니다. 오사카시 밖(교토 등)은 ¥12,000부터 개별 견적입니다.\n예약: 일반 예약은 도착일 전날까지(일본 시간) 접수합니다. 당일 도착은 개별 문의로 처리합니다. 요청 후 예약 가능 여부를 확인하고 12시간 이내에 확정을 안내해 드립니다. 확정 안내 전까지는 예약이 확정된 것이 아닙니다.\n확정: 확정하기 전에 요금과 배송 내용을 안내해 드리며, 동의해 주신 뒤에 결제를 진행합니다.\n요금: 가방 1개 ¥7,500, 2개 ¥10,000, 3번째부터 개당 +¥2,500(세금 포함), 최대 6개. 희망 시간대(2시간 단위) 지정은 예약 1건당 +¥1,500이며 확인이 전제입니다.\n오픈 기념: 선착순 10건은 솔직한 후기를 남겨 주시면 ¥2,000 할인됩니다. 할인은 예약 확정 시 적용됩니다.\n배송 시간: 당일 배송은 목표이며 보장이 아닙니다. 항공편, 운행 일정, 교통, 날씨, 수령 및 숙소 상황에 따라 달라집니다.\n짐: 가방 1개당 세 변의 합 160cm 이내, 무게 25kg 이내. 초과 시 사전 문의가 필요합니다. 캐리어를 잠가 주세요. 현금, 여권 등 필수 여행 서류, 귀금속, 노트북, 카메라 등 정밀 전자기기, 유리병 등 깨지기 쉬운 귀중품, 위험물, 법령·운송 조건·보험 조건상 금지된 물품은 운송할 수 없습니다.\n무인 전달: 숙소 규정과 사전 합의가 전제입니다. 잠긴 건물이나 객실 출입은 보장하지 않습니다. 들어갈 수 없는 경우 연락드리고 합의 가능한 다른 방법을 협의합니다.\n사고·파손: 적용되는 경화물 운송 약관과 가입한 보험의 보상 범위·조건에 따릅니다.\n결제: 진행이 확정된 뒤 현지 현금(JPY) 또는 이용 가능한 경우 온라인 결제 링크로 지불합니다.\n본 약관은 임시본이며 앞으로 갱신됩니다.",
+"terms_b": "운영사: Jline (일본 경화물 운송사업 신고 완료).\n지역: 정액 요금은 오사카시 내 숙소가 대상입니다. 그 밖의 목적지와 특별한 대응은 개별 문의로 접수하며 수락을 보장하지 않습니다. 오사카시 밖(교토 등)은 ¥12,000부터 개별 견적입니다.\n예약: 일반 예약은 도착일 전날까지(일본 시간) 접수합니다. 당일 도착은 개별 문의로 처리합니다. 요청 후 예약 가능 여부를 확인하고 12시간 이내에 확정을 안내해 드립니다. 확정 안내 전까지는 예약이 확정된 것이 아닙니다.\n출발(KIX행): 오사카시 내 숙소에서 짐을 받아, 출발 2시간 30분 전까지 KIX 출발 로비에서 돌려드립니다(장소는 확정 메일로 안내). 객실 내부에는 들어가지 않으며, 전달 방법은 사전에 호스트와 정해 주셔야 합니다. 체크아웃에서 출발까지 시간이 너무 짧으면 개별 문의로 처리합니다. 희망 시간대 지정은 도착에만 해당합니다.\n확정: 확정하기 전에 요금과 배송 내용을 안내해 드리며, 동의해 주신 뒤에 결제를 진행합니다.\n요금: 가방 1개 ¥7,500, 2개 ¥10,000, 3번째부터 개당 +¥2,500(세금 포함), 최대 6개. 희망 시간대(2시간 단위) 지정은 예약 1건당 +¥1,500이며 확인이 전제입니다.\n오픈 기념: 선착순 10건은 솔직한 후기를 남겨 주시면 ¥2,000 할인됩니다. 할인은 예약 확정 시 적용됩니다.\n배송 시간: 당일 배송은 목표이며 보장이 아닙니다. 항공편, 운행 일정, 교통, 날씨, 수령 및 숙소 상황에 따라 달라집니다.\n짐: 가방 1개당 세 변의 합 160cm 이내, 무게 25kg 이내. 초과 시 사전 문의가 필요합니다. 캐리어를 잠가 주세요. 현금, 여권 등 필수 여행 서류, 귀금속, 노트북, 카메라 등 정밀 전자기기, 유리병 등 깨지기 쉬운 귀중품, 위험물, 법령·운송 조건·보험 조건상 금지된 물품은 운송할 수 없습니다.\n무인 전달: 숙소 규정과 사전 합의가 전제입니다. 잠긴 건물이나 객실 출입은 보장하지 않습니다. 들어갈 수 없는 경우 연락드리고 합의 가능한 다른 방법을 협의합니다.\n사고·파손: 적용되는 경화물 운송 약관과 가입한 보험의 보상 범위·조건에 따릅니다.\n결제: 진행이 확정된 뒤 현지 현금(JPY) 또는 이용 가능한 경우 온라인 결제 링크로 지불합니다.\n본 약관은 임시본이며 앞으로 갱신됩니다.",
 "op_h": "운영자 정보",
 "op_trade": "상호",
 "op_biz": "사업",
@@ -1024,7 +1121,7 @@ const i18n = {
 "price_h": "간단하고 투명한 요금",
 "u1": "개",
 "un": "개",
-"price_note": "세금 포함 · 최대 6개 · 표준 당일 배송 포함",
+"price_note": "세금 포함 · 최대 6개 · 도착과 출발 모두 같은 요금",
 "route_b": "오사카",
 "pr1": "가방 1개",
 "pr2": "3번째 가방부터(개당)",
@@ -1053,7 +1150,7 @@ const i18n = {
 "ok_wa": "WhatsApp으로 사진 보내기",
 "q12": "오사카시 밖으로도 배송되나요?",
 "a12": "정액 요금은 오사카시 내 숙소가 대상이에요. 교토 등 다른 곳은 개별 문의로, 가능한 경우에 별도 요금으로 안내해요. 먼저 문의 양식이나 WhatsApp으로 연락해 주세요.",
-"how_note": "일반 예약은 도착 전날까지(일본 시간) 받고, 당일 도착은 개별 문의예요. 결제는 요금과 내용에 동의하신 뒤에 해요.",
+"how_note": "일반 예약은 도착·출발 전날까지(일본 시간) 받고, 당일 도착은 개별 문의예요. 결제는 요금과 내용에 동의하신 뒤에 해요.",
 "pr3": "희망 시간대 지정 (예약 1건당)",
 "out_area": "오사카시 밖(교토 등): ¥12,000부터, 개별 견적.",
 "ex2": "4인 가족, 캐리어 4개 → ¥15,000 (1인당 ¥3,750)",
@@ -1062,7 +1159,7 @@ const i18n = {
 "pr_pop": "가장 합리적",
 "pr_base": "가방 2개 (기본 요금)",
 "price_custom": "시간대 지정은 예약 확인 시 함께 안내해 드립니다.",
-"cutoff_p": "일반 예약은 도착 전날까지(일본 시간) 받아요. 당일 도착도 개별 문의로 보낼 수 있어요.",
+"cutoff_p": "일반 예약은 도착·출발 전날까지(일본 시간) 받아요. 당일 도착도 개별 문의로 보낼 수 있어요.",
 "cutoff_hit": "이 날짜는 일반 예약 마감(전날까지)이 지났어요. 개별 문의로 보내시거나, 급하시면 WhatsApp으로 연락해 주세요.",
 "svc_h": "원하시는 내용",
 "xn_h": "참고 사항(선택)",
@@ -1119,6 +1216,41 @@ const i18n = {
 "a14": "새로 시작한 서비스라 첫 손님들의 솔직한 의견을 듣고 싶어서예요.",
 "q15": "어떻게 찾으면 되나요?",
 "a15": "이름을 적은 보드를 들고 KIX에서 기다려요. 못 찾으시면 WhatsApp으로 연락 주세요. 있는 곳으로 안내해 드릴게요.",
+"trip_h": "어떤 서비스가 필요하세요?",
+"trip_arr": "KIX 도착",
+"trip_arr_s": "KIX → 숙소. 짐을 숙소까지 배송해요.",
+"trip_dep": "KIX 출발",
+"trip_dep_s": "숙소 → KIX. 숙소에서 짐을 받아 KIX에서 돌려드려요.",
+"f_ddate": "출발일",
+"f_dtime": "출발 시각",
+"f_dtime_note": "항공편 출발 시각이에요.",
+"f_dflight_note": "선택 사항이에요. 출발 상황을 파악하는 데 써요.",
+"f_cotime": "체크아웃 시각",
+"f_cotime_note": "숙소에서 짐을 건네 줄 수 있는 시각이에요.",
+"f_dhand": "숙소에서 짐 전달 방법",
+"dh_front": "프런트 데스크",
+"dh_host": "호스트에게 맡기기",
+"dh_direct": "저에게 직접 전달",
+"dh_other": "기타 (상담)",
+"dep_note": "객실 안에는 들어갈 수 없어요. 전달 방법은 호스트와 미리 정해 주세요.",
+"ret_note": "KIX에서는 출발 2시간 30분 전까지 출발 로비에서 짐을 돌려드려요. 정확한 장소는 확정 메일로 안내해 드려요.",
+"dep_inq": "체크아웃과 출발 시각이 가깝거나 전달 방법을 상의해야 해서, 먼저 확인할게요. 개별 문의로 전송돼요.",
+"f_permit_d": "숙소나 호스트와 짐 전달 방법을 확인했습니다.",
+"f_name_note": "KIX에서 제가 들 보드에 적을 이름이에요.",
+"hero_both": "도착할 때도 출발할 때도, 짐은 제가 양방향으로 옮겨 드려요.",
+"tab_arr": "도착",
+"tab_dep": "출발",
+"d1_p": "예약 양식에서 'KIX 출발'을 선택해 작성해 주세요. 일반 예약은 출발 전날까지 받아요.",
+"d3_h": "숙소에서 짐 받기",
+"d3_p": "호스트나 프런트와 정한 방법으로 오사카시 내 숙소에서 짐을 받아요.",
+"d4_h": "KIX 출발 로비에서 돌려드려요",
+"d4_p": "출발 2시간 30분 전까지 출발 로비에서 만나요. 정확한 장소는 확정 메일로 안내해 드려요.",
+"q16": "숙소에서 공항까지 짐을 옮겨 주나요?",
+"a16": "네. 예약 양식에서 'KIX 출발'을 선택해 주세요. 오사카시 내 숙소에서 짐을 받아, 출발 2시간 30분 전까지 KIX 출발 로비에서 돌려드려요. 정확한 장소는 확정 메일로 안내해 드려요. 요금은 도착과 같아요.",
+"q17": "무인 숙소에서는 짐을 어떻게 받나요?",
+"a17": "객실 안에는 들어갈 수 없어서, 전달 방법은 호스트와 미리 정해 주세요. 예를 들면 프런트나 호스트에게 짐을 맡겨 두는 방법이 있어요. 정한 방법을 양식에 적어 주시면 확정 전에 제가 확인해요. 어려우면 연락드릴게요.",
+"ok_back": "돌아가는 길에도 짐 배송이 필요하세요?",
+"ok_back_l": "출발 예약도 하기",
 },
 "zh": {
 "nav_book": "立即預約",
@@ -1140,7 +1272,7 @@ const i18n = {
 "cta": "立即預約行李配送",
 "trust1": "已登記的輕型貨運業者",
 "trust2": "KIX 到大阪市內，當日送達",
-"trust3": "送達後附照片／影片（視情況）",
+"trust3": "取貨與送達時都附照片",
 "hero_price": "2件 ¥10,000（基本費用）・第3件起每件 +¥2,500・含稅",
 "hero_target": "當日送達，通常於取貨後約3小時內",
 "hero_launch": "開幕優惠：前 10 筆預約，留下真實評價即可折抵 ¥2,000。",
@@ -1150,7 +1282,7 @@ const i18n = {
 "w2_h": "專為無法寄放行李的住宿而生",
 "w2_p": "Airbnb、民宿、無人管理住宿和旅舍，入住前常常無法代為保管行李。我以固定價格送到大阪市內這些住宿，飯店也可以。",
 "w3_h": "價格與規則一目了然",
-"w3_p": "1件 ¥7,500、2件 ¥10,000，第3件起每件 +¥2,500（含稅）。受理期限和無法運送的物品，送出申請前就能看到。",
+"w3_p": "1件 ¥7,500、2件 ¥10,000，第3件起每件 +¥2,500（含稅）。受理期限和無法運送的物品，送出申請前就能看到。抵達與出發同價。",
 "w4_h": "從頭到尾，都是同一個人",
 "w4_p": "我是營運者東條達也（Tatsuya）。我會在 KIX 與您會合，並親自把行李送到住宿，中途不會換人，也沒有客服專線轉來轉去。有問題請直接用 WhatsApp 聯絡我。",
 "how_h": "使用流程",
@@ -1164,7 +1296,7 @@ const i18n = {
 "s4_p": "我會把行李送到大阪市內的住宿，或依事先約好的方式交接。可以的話，完成後會傳照片或影片給您。",
 "book_h": "預約行李配送",
 "book_sub": "確認前不會收取任何費用。",
-"st1": "抵達資訊",
+"st1": "行程資料",
 "st2": "行李與送達地點",
 "st3": "聯絡方式與確認",
 "f_date": "抵達日期",
@@ -1195,7 +1327,7 @@ const i18n = {
 "f_place": "放置地點",
 "f_dnote": "交付備註",
 "f_name": "姓名",
-"f_contact_note": "電子郵件為必填。WhatsApp 或 LINE 為選填，想在那邊聊的話再填即可。",
+"f_contact_note": "電子郵件為必填。為了在 KIX 順利聯絡，請再填寫 WhatsApp 或 LINE（擇一即可）。",
 "f_wa": "WhatsApp 號碼",
 "f_line": "LINE ID",
 "f_email": "電子郵件",
@@ -1212,7 +1344,7 @@ const i18n = {
 "e_flight": "請輸入如 JL123 的航班編號。",
 "e_qty": "請至少選擇1件（最多6件）。",
 "e_pax": "請輸入 1 至 20 人。",
-"e_contact": "請至少填寫 WhatsApp、LINE ID 或電子郵件其中一項。",
+"e_contact": "請填寫 WhatsApp 號碼或 LINE ID 其中一項。",
 "e_email": "請輸入有效的電子郵件。",
 "e_wa": "請輸入有效的電話號碼，例如 +1 555 123 4567。",
 "e_agree": "請勾選以繼續。",
@@ -1239,14 +1371,14 @@ const i18n = {
 "q5": "預約會立即確認嗎？",
 "a5": "送出申請後，我會確認檔期，並於 12 小時內通知確認結果。",
 "q7": "最晚何時可以預約？",
-"a7": "一般預約受理至抵達日前一天（日本時間）。當天抵達請透過表單或 WhatsApp 個別洽詢，不保證能受理。",
+"a7": "一般預約受理至抵達日／出發日前一天（日本時間）。當天抵達請透過表單或 WhatsApp 個別洽詢，不保證能受理。",
 "q8": "費用多少？",
-"a8": "1件 ¥7,500，2件 ¥10,000，第3件起每件 +¥2,500（含稅），最多6件，已包含標準當日配送。指定兩小時時段為每筆預約 +¥1,500。大阪市外（如京都）¥12,000 起，個別報價。",
+"a8": "1件 ¥7,500，2件 ¥10,000，第3件起每件 +¥2,500（含稅），最多6件，已包含標準當日配送。指定兩小時時段為每筆預約 +¥1,500。大阪市外（如京都）¥12,000 起，個別報價。抵達與出發費用相同。",
 "q9": "何時付款？",
 "a9": "送出申請時不會收費。確認前我會先寄給您費用與配送內容，經您同意後才付款。",
 "q10": "哪些行李無法運送？",
 "a10": "現金、護照等重要旅行證件、貴金屬、筆電、相機等精密電子產品、玻璃瓶等易碎貴重物品、危險物品，以及法令、運送條件或保險條款禁止的物品，皆無法運送。",
-"q11": "如何聯絡你們？",
+"q11": "如何聯絡你？",
 "a11": "直接用 WhatsApp 傳訊息給我就可以。也可以從頁尾的「聯絡」使用 LINE 或電子郵件。",
 "ft_priv": "隱私權政策",
 "ft_terms": "服務條款",
@@ -1258,7 +1390,7 @@ const i18n = {
 "priv_h": "隱私權政策",
 "priv_b": "您輸入的資料僅用於安排、配送與支援行李申請。\n資料儲存在營運者管理的非公開 Google 試算表中，不會自動刪除。如需更正或刪除，請與我們聯絡。\n本表單不會詢問大樓密碼或鑰匙盒密碼。僅在配送需要時，才會於預約確認後另行聯絡您。\n我們不會出售您的資料。本文為暫定版本，日後會更新。",
 "terms_h": "服務條款",
-"terms_b": "營運者：Jline（已登記的輕型貨物運送業者）。\n範圍：固定價格適用於大阪市內的住宿地點。其他地點與特殊安排為個別洽詢，不保證受理。大阪市外（如京都）¥12,000 起，個別報價。\n預約：一般預約受理至抵達日前一天（日本時間）。當天抵達以個別洽詢處理。送出申請後，我們會確認檔期並於 12 小時內通知確認結果。在通知確認前，申請並非預約確認。\n確認：確認前，我們會先告知費用與配送內容，經您同意後才付款。\n費用：1件 ¥7,500，2件 ¥10,000，第3件起每件 +¥2,500（含稅），最多6件。指定兩小時時段為每筆預約 +¥1,500，需經確認。\n開幕優惠：前 10 筆預約，留下真實評價即可折抵 ¥2,000。折扣於確認預約時套用。\n配送時間：當天送達為目標，並非保證。會依航班、營運排程、交通、天候，以及收件與住宿地點的狀況而定。\n行李：每件三邊總和最多160公分、重量最多25公斤。超過者需事先洽詢。請將行李箱上鎖。現金、護照等重要旅行證件、貴金屬、筆電、相機等精密電子產品、玻璃瓶等易碎貴重物品、危險物品，以及法令、運送條件或保險條款禁止的物品，皆無法運送。\n放置於指定地點：須遵守住宿規定並事先達成共識。不保證能進入上鎖的大樓或房間。若無法進入，我們會聯絡您並協議可行的其他方式。\n事故・損壞：依適用的輕型貨物運送條款及所投保保險的保障範圍與條件處理。\n付款：確認成行後，以現場現金（日圓）或可使用時的線上付款連結支付。\n本條款為暫定版本，日後會更新。",
+"terms_b": "營運者：Jline（已登記的輕型貨物運送業者）。\n範圍：固定價格適用於大阪市內的住宿地點。其他地點與特殊安排為個別洽詢，不保證受理。大阪市外（如京都）¥12,000 起，個別報價。\n預約：一般預約受理至抵達日前一天（日本時間）。當天抵達以個別洽詢處理。送出申請後，我們會確認檔期並於 12 小時內通知確認結果。在通知確認前，申請並非預約確認。\n出發（前往 KIX）：於大阪市內住宿取得行李，並在起飛前 2 小時 30 分鐘之前，於 KIX 出境大廳交還（確切地點見確認信）。不進入房間，交接方式須事先與房東談妥。若退房到出發的時間過短，將以個別洽詢處理。指定時段僅適用於抵達。\n確認：確認前，我們會先告知費用與配送內容，經您同意後才付款。\n費用：1件 ¥7,500，2件 ¥10,000，第3件起每件 +¥2,500（含稅），最多6件。指定兩小時時段為每筆預約 +¥1,500，需經確認。\n開幕優惠：前 10 筆預約，留下真實評價即可折抵 ¥2,000。折扣於確認預約時套用。\n配送時間：當天送達為目標，並非保證。會依航班、營運排程、交通、天候，以及收件與住宿地點的狀況而定。\n行李：每件三邊總和最多160公分、重量最多25公斤。超過者需事先洽詢。請將行李箱上鎖。現金、護照等重要旅行證件、貴金屬、筆電、相機等精密電子產品、玻璃瓶等易碎貴重物品、危險物品，以及法令、運送條件或保險條款禁止的物品，皆無法運送。\n放置於指定地點：須遵守住宿規定並事先達成共識。不保證能進入上鎖的大樓或房間。若無法進入，我們會聯絡您並協議可行的其他方式。\n事故・損壞：依適用的輕型貨物運送條款及所投保保險的保障範圍與條件處理。\n付款：確認成行後，以現場現金（日圓）或可使用時的線上付款連結支付。\n本條款為暫定版本，日後會更新。",
 "op_h": "營運者資訊",
 "op_trade": "店名",
 "op_biz": "事業",
@@ -1275,7 +1407,7 @@ const i18n = {
 "price_h": "簡單透明的價格",
 "u1": "件",
 "un": "件",
-"price_note": "含稅・最多6件・含標準當日配送",
+"price_note": "含稅・最多6件・抵達與出發同價",
 "route_b": "大阪",
 "pr1": "1件",
 "pr2": "第3件起（每件）",
@@ -1304,7 +1436,7 @@ const i18n = {
 "ok_wa": "用 WhatsApp 傳送照片",
 "q12": "可以送到大阪市外嗎？",
 "a12": "固定價格適用於大阪市內的住宿。京都等其他地點為個別洽詢，可行的話另行報價。請先用表單或 WhatsApp 聯絡我。",
-"how_note": "一般預約受理至抵達日前一天（日本時間），當天抵達為個別洽詢。經您同意費用與內容後才付款。",
+"how_note": "一般預約受理至抵達日／出發日前一天（日本時間），當天抵達為個別洽詢。經您同意費用與內容後才付款。",
 "pr3": "指定配送時段（每筆預約）",
 "out_area": "大阪市外（如京都）：¥12,000 起，個別報價。",
 "ex2": "4人家庭・行李箱4件 → ¥15,000（每人 ¥3,750）",
@@ -1313,8 +1445,8 @@ const i18n = {
 "pr_pop": "最划算",
 "pr_base": "2件（基本費用）",
 "price_custom": "時段指定會於確認預約時一併通知。",
-"cutoff_p": "一般預約受理至抵達日前一天（日本時間）。當天抵達也可以用個別洽詢送出。",
-"cutoff_hit": "此日期已超過一般預約的受理期限（抵達日前一天）。您可以送出個別洽詢，趕時間的話也可以用 WhatsApp 聯絡我。",
+"cutoff_p": "一般預約受理至抵達日／出發日前一天（日本時間）。當天抵達也可以用個別洽詢送出。",
+"cutoff_hit": "此日期已超過一般預約的受理期限（抵達日／出發日前一天）。您可以送出個別洽詢，趕時間的話也可以用 WhatsApp 聯絡我。",
 "svc_h": "您需要什麼服務？",
 "xn_h": "備註（選填）",
 "xt_h": "希望時間（選填）",
@@ -1370,6 +1502,41 @@ const i18n = {
 "a14": "因為這是剛起步的新服務，我想聽聽第一批旅客的真實回饋。",
 "q15": "要怎麼找到你？",
 "a15": "我會在 KIX 舉著寫有您名字的牌子等您。如果找不到我，請用 WhatsApp 聯絡，我會告訴您怎麼過來。",
+"trip_h": "請選擇服務",
+"trip_arr": "抵達 KIX",
+"trip_arr_s": "KIX → 住宿。我把行李送到您的住宿。",
+"trip_dep": "從 KIX 出發",
+"trip_dep_s": "住宿 → KIX。我到住宿取行李，在 KIX 交還給您。",
+"f_ddate": "出發日期",
+"f_dtime": "出發時間",
+"f_dtime_note": "航班的起飛時間。",
+"f_dflight_note": "選填。我會用來掌握您的出發狀況。",
+"f_cotime": "退房時間",
+"f_cotime_note": "您可在住宿交付行李的時間。",
+"f_dhand": "在住宿的交接方式",
+"dh_front": "櫃檯",
+"dh_host": "交給房東",
+"dh_direct": "直接交給我",
+"dh_other": "其他（需洽詢）",
+"dep_note": "我無法進入房間。請事先與房東談好交接方式。",
+"ret_note": "在 KIX，我會於起飛前 2 小時 30 分鐘之前，在出境大廳把行李交還給您。確切地點會在確認信中告知。",
+"dep_inq": "退房與出發時間太接近，或交接方式需要先談，所以我會先和您確認。將以洽詢方式送出。",
+"f_permit_d": "我已向住宿或房東確認過行李的交接方式。",
+"f_name_note": "我會把它寫在 KIX 的接機牌上。",
+"hero_both": "不論抵達或離開，行李都由我來運送。",
+"tab_arr": "抵達",
+"tab_dep": "出發",
+"d1_p": "在預約表單選擇「從 KIX 出發」並填寫。一般預約受理至出發日前一天。",
+"d3_h": "到住宿取行李",
+"d3_p": "依您與房東或櫃檯談好的方式，到大阪市內的住宿取行李。",
+"d4_h": "在 KIX 出境大廳交還",
+"d4_p": "起飛前 2 小時 30 分鐘之前，我會在出境大廳與您會合。確切地點會在確認信中告知。",
+"q16": "可以把行李從住宿送到機場嗎？",
+"a16": "可以。請在預約表單選擇「從 KIX 出發」。我會到大阪市內的住宿取行李，並在起飛前 2 小時 30 分鐘之前，於 KIX 出境大廳交還。確切地點會在確認信中告知。費用與抵達相同。",
+"q17": "無人管理的住宿要怎麼取行李？",
+"a17": "我無法進入房間，所以請事先與房東談好交接方式，例如把行李放在櫃檯或交給房東。請在表單中寫下談好的方式，確認前我會再核對。如果行不通，我會與您聯絡。",
+"ok_back": "回程也需要幫忙運行李嗎？",
+"ok_back_l": "也預約出發",
 }
 };
 let lang="en";
@@ -1385,7 +1552,7 @@ const yen=n=>"¥"+Number(n).toLocaleString("en-US");
 const $=id=>document.getElementById(id);
 
 /* ============ state ============ */
-let step=1,sending=false,sent=false,errs={},okKind="standard",twMsgKey="";
+let step=1,sending=false,sent=false,errs={},okKind="standard",twMsgKey="",lastTrip="arrival";
 const newId=()=>(window.crypto&&crypto.randomUUID)?crypto.randomUUID():"r"+Date.now().toString(36)+Math.random().toString(36).slice(2,10);
 let reqId=newId();
 
@@ -1397,7 +1564,7 @@ function applyLang(){
     if(e.id==="send"&&sending)return; e.textContent=t(e.dataset.i18n);
   });
   const fl=$("faqList"); fl.textContent="";
-  for(const i of [1,2,3,4,5,15,7,8,14,9,10,11,12,13]){const d=document.createElement("details"),s=document.createElement("summary"),p=document.createElement("p");s.textContent=t("q"+i);p.textContent=t("a"+i);d.append(s,p);fl.appendChild(d);}
+  for(const i of [1,2,16,17,3,4,5,15,7,8,14,9,10,11,12,13]){const d=document.createElement("details"),s=document.createElement("summary"),p=document.createElement("p");s.textContent=t("q"+i);p.textContent=t("a"+i);d.append(s,p);fl.appendChild(d);}
   const q=$("qty"),cur=q.value; q.textContent="";
   const o0=new Option(t("choose"),"");q.add(o0);
   for(let i=1;i<=CONFIG.maxBags;i++)q.add(new Option(i+" — "+yen(calcPrice(i)),String(i)));
@@ -1408,18 +1575,23 @@ function applyLang(){
   $("twStatic").textContent=t("tw_note").replace("{h}",CONFIG.leadHours);
   renderBags();onMode();applyOk();renderErrors(); if(step===3)renderSummary();
 }
-function totalNow(){const base=calcPrice(sumBags());if(isInq()||base==null)return null;return base+($("tw").value?CONFIG.windowFee:0);}
+function totalNow(){const base=calcPrice(sumBags());if(isInq()||base==null)return null;return base+(!isDep()&&$("tw").value?CONFIG.windowFee:0);}
 function renderPrice(){const n=sumBags(),base=calcPrice(n);
   $("tot").classList.toggle("sm",isInq());
   if(isInq()){$("tot").textContent=t("total_inq");$("brk").textContent="—";$("taxl").textContent=t("inq_price");return;}
-  const fee=$("tw").value?CONFIG.windowFee:0;
+  const fee=!isDep()&&$("tw").value?CONFIG.windowFee:0;
   $("tot").textContent=base==null?"—":yen(base+fee);
   $("brk").textContent=base==null?"—":((lang==="en"?n+" ":n)+t(n===1?"u1":"un")+" "+yen(n>2?CONFIG.twoBags:base)+(n>2?" + "+(n-2)+" × "+yen(CONFIG.additionalBag):""))+(fee?" + "+yen(fee)+" ("+t("brk_tw")+")":"");
   $("taxl").textContent=t("tax_inc");}
 const svc=()=>$("svc").value;
-function inquiryReasons(){const r=[],dt=v("date");if(validDate(dt)&&dt<stdCutoff())r.push("date");if(svc()!=="none")r.push("svc");if($("method").value==="other")r.push("method");return r;}
+const trip=()=>{const r=document.querySelector("input[name=trip]:checked");return r?r.value:"arrival";};
+const isDep=()=>trip()==="departure";
+const mainDate=()=>isDep()?v("ddate"):v("date");
+function depTight(){const a=v("dtime"),c=v("cotime");return okTime(a)&&okTime(c)&&mins(a)-mins(c)<CONFIG.depLeadMin;}
+function inquiryReasons(){const r=[],dt=mainDate();if(validDate(dt)&&dt<stdCutoff())r.push("date");if(svc()!=="none")r.push("svc");if(isDep()){if($("dhand").value==="other"||depTight())r.push("method");}else if($("method").value==="other")r.push("method");return r;}
 const isInq=()=>inquiryReasons().length>0;
 function renderTW(){
+  if(isDep()){const s0=$("tw");s0.textContent="";s0.add(new Option(t("tw_std"),""));s0.value="";twMsgKey="";$("twNote").textContent="";renderPrice();return;}
   const sel=$("tw"),prev=sel.value,arr=v("time"),inq=isInq(),has=okTime(arr);
   const elig=CONFIG.windows.filter(w=>twEligible(arr,w));
   sel.textContent="";sel.add(new Option(t("tw_std"),""));
@@ -1434,20 +1606,26 @@ function renderTW(){
   renderPrice();
 }
 function sendLabel(){if(!sending)$("send").textContent=t(isInq()?"b_send_inq":"b_send");}
-function onMode(){const dt=v("date");$("near").classList.toggle("hide",!(validDate(dt)&&dt<stdCutoff()));
+function onMode(){const dep=isDep(),dt=mainDate(),late=validDate(dt)&&dt<stdCutoff();
+  $("arrBox").classList.toggle("hide",dep);$("depBox").classList.toggle("hide",!dep);
+  $("near").classList.toggle("hide",dep||!late);$("dnear").classList.toggle("hide",!dep||!late);
+  if(dep)$("svc").value="none";
+  $("g-dm").classList.toggle("hide",dep);$("rowMethod").classList.toggle("hide",dep);$("rowTw").classList.toggle("hide",dep);$("depRows").classList.toggle("hide",!dep);
+  $("permitL").textContent=t(dep?"f_permit_d":"f_permit");
+  $("depInq").classList.toggle("hide",!(dep&&($("dhand").value==="other"||depTight())));
   const s=svc(),acc=s==="none";
   document.querySelectorAll('input[name=dmr]').forEach(r=>{r.checked=r.value===s||(s==="other"&&r.value==="out_of_area");});
   $("boxAcc").classList.toggle("hide",!acc);$("boxAlt").classList.toggle("hide",acc);
   $("xtimeRow").classList.toggle("hide",s!=="direct");
   if(!acc){const k=s==="other"?"out_of_area":s,nk={direct:"direct",locker:"locker",out_of_area:"out"}[k];$("xplaceL").textContent=t("xp_"+nk);$("altNote").textContent=t("alt_"+nk);}
   renderTW();sendLabel();}
-function applyOk(){if(okKind==="inquiry"){$("okH").textContent=t("ok_inq_h");$("okP").textContent=t("ok_inq_p");$("okNext").style.display="none";}else{$("okH").textContent=t("ok_h");$("okP").textContent=t("ok_p");$("okNext").style.display="";}}
+function applyOk(){$("okBackBox").style.display=lastTrip==="arrival"?"":"none";if(okKind==="inquiry"){$("okH").textContent=t("ok_inq_h");$("okP").textContent=t("ok_inq_p");$("okNext").style.display="none";}else{$("okH").textContent=t("ok_h");$("okP").textContent=t("ok_p");$("okNext").style.display="";}}
 const bag={N:0};
 const sumBags=()=>bag.N;
 const sizeStr=()=>"";
 function renderBags(){const n=sumBags();$("n-N").textContent=n;$("cnt").textContent=n+" / "+CONFIG.maxBags;$("qty").value=n?String(n):"";renderPrice();document.querySelectorAll("#g-size .cbtn").forEach(b=>{b.disabled=Number(b.dataset.d)<0?bag[b.dataset.v]===0:n>=CONFIG.maxBags;});}
 const waLink=t=>"https://wa.me/"+CONFIG.whatsapp.replace(/\D/g,"")+(t?"?text="+encodeURIComponent(t):"");
-function setWa(){[["consultBtn","Hello, I would like to ask about delivery outside Osaka City, or a same-day / day-before booking."],["nearWa","Hello, I would like to ask about a same-day booking."],["hostWa","Hello, I am an Airbnb host / accommodation owner and would like to ask about this service."]].forEach(([id,txt])=>{const a=$(id);if(CONFIG.whatsapp){a.href=waLink(txt);a.style.display="";}else a.style.display="none";});}
+function setWa(){[["consultBtn","Hello, I would like to ask about delivery outside Osaka City, or a same-day / day-before booking."],["nearWa","Hello, I would like to ask about a same-day booking."],["dnearWa","Hello, I would like to ask about a same-day departure booking."],["hostWa","Hello, I am an Airbnb host / accommodation owner and would like to ask about this service."]].forEach(([id,txt])=>{const a=$(id);if(CONFIG.whatsapp){a.href=waLink(txt);a.style.display="";}else a.style.display="none";});}
 (function(){document.querySelectorAll("#g-size .cbtn").forEach(b=>b.onclick=()=>{const k=b.dataset.v,dl=Number(b.dataset.d);if(dl>0&&sumBags()>=CONFIG.maxBags)return;if(dl<0&&bag[k]===0)return;bag[k]+=dl;if(errs.qty){delete errs.qty;renderErrors();}renderBags();});})();
 
 function renderErrors(){
@@ -1469,9 +1647,16 @@ const v=id=>$(id).value.trim();
 function check(n){
   const e={};
   if(n===1){
-    if(!v("date"))e.date="e_req";else if(!validDate(v("date"))||v("date")<jstToday())e.date="e_date";
-    if(!v("time"))e.time="e_req";
-    if(v("flight")&&!/^[A-Za-z0-9]{2}\s?\d{1,4}[A-Za-z]?$/.test(v("flight")))e.flight="e_flight";
+    const fre=/^[A-Za-z0-9]{2}\s?\d{1,4}[A-Za-z]?$/;
+    if(isDep()){
+      if(!v("ddate"))e.ddate="e_req";else if(!validDate(v("ddate"))||v("ddate")<jstToday())e.ddate="e_date";
+      if(!v("dtime"))e.dtime="e_req";
+      if(v("dflight")&&!fre.test(v("dflight")))e.dflight="e_flight";
+    }else{
+      if(!v("date"))e.date="e_req";else if(!validDate(v("date"))||v("date")<jstToday())e.date="e_date";
+      if(!v("time"))e.time="e_req";
+      if(v("flight")&&!fre.test(v("flight")))e.flight="e_flight";
+    }
   }
   if(n===2){
     if(calcPrice(sumBags())==null)e.qty="e_qty";
@@ -1479,11 +1664,14 @@ function check(n){
       if(!v("aname"))e.aname="e_req";
       if(!$("osaka").checked)e.osaka="e_agree";
       if(!$("permit").checked)e.permit="e_agree";
-      const twv=$("tw").value;if(twv&&(isInq()||!CONFIG.windows.some(w=>twKey(w)===twv&&twEligible(v("time"),w))))e.tw="e_tw";
+      if(isDep()&&!v("cotime"))e.cotime="e_req";
+      const twv=isDep()?"":$("tw").value;if(twv&&(isInq()||!CONFIG.windows.some(w=>twKey(w)===twv&&twEligible(v("time"),w))))e.tw="e_tw";
     }else if(!v("xplace"))e.xplace="e_req";
   }
   if(n===3){
     const hasWa=!!v("wa"),hasLine=!!v("line"),hasMail=!!v("email");
+    if(!v("name"))e.name="e_req";
+    if(!hasWa&&!hasLine)e.contact="e_contact";
     if(hasWa&&!/^\+?[0-9][0-9\s\-()]{5,24}$/.test(v("wa")))e.wa="e_wa";
     if(hasMail&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v("email")))e.email="e_email";
     if(!hasMail)e.email="e_req";
@@ -1491,7 +1679,7 @@ function check(n){
   }
   return e;
 }
-function validate(n){errs=check(n);renderErrors();const k=Object.keys(errs);if(k.length){const g=$("g-"+k[0])||(k[0]==="qty"?$("g-size"):null);const el=g?g.querySelector("button:not(:disabled)"):$(k[0]);if(el&&el.focus)el.focus();}return !k.length;}
+function validate(n){errs=check(n);renderErrors();const k=Object.keys(errs);if(k.length){const g=$("g-"+k[0])||(k[0]==="qty"?$("g-size"):null);const el=g?g.querySelector("button:not(:disabled)"):$(k[0]==="contact"?"wa":k[0]);if(el&&el.focus)el.focus();}return !k.length;}
 
 /* ============ steps ============ */
 function show(n,init){
@@ -1509,29 +1697,31 @@ $("back").onclick=()=>{errs={};renderErrors();if(step>1)show(step-1);};
 
 /* ============ payload / summary ============ */
 function payload(){
-  const sv=svc(),acc=sv==="none",inq=isInq();
+  const sv=svc(),acc=sv==="none",inq=isInq(),dep=isDep();
   const dn=acc?"":[v("xtime")?"Preferred time: "+v("xtime"):"",v("xnote")].filter(Boolean).join(" | ");
-  const dmeth=acc?$("method").value:(sv==="direct"||sv==="locker"?sv:"custom");
-  return{clientRequestId:reqId,language:lang,source:"web-lp",requestKind:inq?"inquiry":"standard",inquiryType:sv,arrivalDate:v("date"),arrivalTime:v("time"),flight:v("flight").toUpperCase(),
+  const dmeth=acc?(dep?$("dhand").value:$("method").value):(sv==="direct"||sv==="locker"?sv:"custom");
+  return{clientRequestId:reqId,language:lang,source:"web-lp",tripType:dep?"departure":"arrival",requestKind:inq?"inquiry":"standard",inquiryType:sv,arrivalDate:dep?"":v("date"),arrivalTime:dep?"":v("time"),flight:dep?"":v("flight").toUpperCase(),
     quantity:sumBags(),sizes:{},travelers:null,accommodationType:acc?$("atype").value:"",accommodationName:acc?v("aname"):"",
-    address:acc?v("addr"):v("xplace"),deliveryMethod:dmeth,timeWindow:(inq||!acc)?"":$("tw").value,accessInfo:"",dropoffNotes:dn,name:v("name"),whatsapp:v("wa"),line:v("line"),email:v("email"),
+    address:acc?v("addr"):v("xplace"),deliveryMethod:dmeth,timeWindow:(inq||!acc||dep)?"":$("tw").value,accessInfo:"",dropoffNotes:dn,name:v("name"),whatsapp:v("wa"),line:v("line"),email:v("email"),
     notes:v("notes"),estimatedTotal:totalNow(),legalAgreement:$("legal").checked,osakaConfirmed:acc?$("osaka").checked:false,
-    permitAgreement:acc?$("permit").checked:false,photoAgreement:false,website:v("hp")};
+    permitAgreement:acc?$("permit").checked:false,photoAgreement:false,website:v("hp"),
+    departureDate:dep?v("ddate"):"",departureTime:dep?v("dtime"):"",departureFlight:dep?v("dflight").toUpperCase():"",departureQty:dep?sumBags():null,departureAccommodation:dep?v("aname"):"",checkoutTime:dep?v("cotime"):"",departureHandover:dep?$("dhand").value:""};
 }
 function renderSummary(){
   const p=payload(),dl=$("sum");dl.textContent="";
   const sel=(id)=>$(id).selectedOptions[0]?$(id).selectedOptions[0].textContent:"";
   const tw=p.timeWindow?p.timeWindow.replace("-","–")+" (+"+yen(CONFIG.windowFee)+")":"";
   const sv=p.inquiryType,acc=sv==="none",dk={none:"acc",direct:"direct",locker:"locker",out_of_area:"out",other:"out"}[sv];
-  const head=[["req_h",p.requestKind==="inquiry"?t("req_inq"):t("req_std")],["dm_h",t("dm_"+dk)],["f_name",p.name],["f_date",p.arrivalDate],["f_time",p.arrivalTime],["f_flight",p.flight],["f_qty",String(p.quantity||"")]];
-  const mid=acc?[["f_atype",sel("atype")],["f_aname",p.accommodationName],["f_addr",p.address],["f_method",sel("method")],["f_tw",tw]]
+  const dep=p.tripType==="departure";
+  const head=[["req_h",p.requestKind==="inquiry"?t("req_inq"):t("req_std")],["trip_h",t(dep?"trip_dep":"trip_arr")],dep?null:["dm_h",t("dm_"+dk)],["f_name",p.name]].concat(dep?[["f_ddate",p.departureDate],["f_dtime",p.departureTime],["f_flight",p.departureFlight]]:[["f_date",p.arrivalDate],["f_time",p.arrivalTime],["f_flight",p.flight]],[["f_qty",String(p.quantity||"")]]).filter(Boolean);
+  const mid=acc?(dep?[["f_atype",sel("atype")],["f_aname",p.accommodationName],["f_addr",p.address],["f_cotime",p.checkoutTime],["f_dhand",sel("dhand")]]:[["f_atype",sel("atype")],["f_aname",p.accommodationName],["f_addr",p.address],["f_method",sel("method")],["f_tw",tw]])
     :[["xp_"+({direct:"direct",locker:"locker",out_of_area:"out",other:"out"}[sv]),p.address],["f_dnote",p.dropoffNotes]];
   const rows=head.concat(mid,[["f_wa",p.whatsapp],["f_line",p.line],["f_email",p.email],["f_notes",p.notes],["total",p.estimatedTotal==null?t("inq_price"):yen(p.estimatedTotal)]]);
   rows.forEach(([k,val])=>{if(!val)return;const a=document.createElement("dt"),b=document.createElement("dd");a.textContent=t(k);b.textContent=val;dl.append(a,b);});
 }
 function fallbackMsg(){
-  const p=payload(),inq=p.requestKind==="inquiry";
-  return[(inq?"Inquiry – ":"Booking request – ")+CONFIG.serviceName,"Request type: "+(inq?"individual inquiry (not a booking)":"standard booking request"),"Service: "+p.inquiryType,"Arrival: "+p.arrivalDate+" "+p.arrivalTime,"Flight: "+p.flight,"Bags: "+p.quantity,
+  const p=payload(),inq=p.requestKind==="inquiry",dep=p.tripType==="departure";
+  return[(inq?"Inquiry – ":"Booking request – ")+CONFIG.serviceName,"Request type: "+(inq?"individual inquiry (not a booking)":"standard booking request"),"Service: "+p.inquiryType,"Trip: "+(dep?"Departure (accommodation → KIX)":"Arrival (KIX → accommodation)"),...(dep?["Departure: "+p.departureDate+" "+p.departureTime,"Flight: "+p.departureFlight,"Check-out: "+p.checkoutTime,"Handover at stay: "+p.departureHandover]:["Arrival: "+p.arrivalDate+" "+p.arrivalTime,"Flight: "+p.flight]),"Bags: "+p.quantity,
     (p.inquiryType==="none"?"Accommodation: "+p.accommodationType+" – "+p.accommodationName+"\nAddress: "+p.address:"Place / destination: "+p.address),"Delivery: "+p.deliveryMethod+(p.dropoffNotes?" – "+p.dropoffNotes:""),"Preferred time window: "+(p.timeWindow||"none (standard)"),
     "Name: "+p.name,"WhatsApp: "+p.whatsapp,"LINE: "+p.line,"Email: "+p.email,"Notes: "+p.notes,"Estimated total: "+(p.estimatedTotal==null?"to be quoted":yen(p.estimatedTotal)),
     "After a request, we check availability and confirm within 12 hours. Payment is collected only after confirmation."].join("\n");
@@ -1541,7 +1731,7 @@ function showFail(key,code){
   const m=fallbackMsg();
   const wa=$("fbWa"),ml=$("fbMail");
   if(CONFIG.whatsapp){wa.href="https://wa.me/"+CONFIG.whatsapp.replace(/\D/g,"")+"?text="+encodeURIComponent(m);wa.style.display="";}else wa.style.display="none";
-  if(CONFIG.email){ml.href="mailto:"+CONFIG.email+"?subject="+encodeURIComponent("Booking request – "+v("date"))+"&body="+encodeURIComponent(m);ml.style.display="";}else ml.style.display="none";
+  if(CONFIG.email){ml.href="mailto:"+CONFIG.email+"?subject="+encodeURIComponent("Booking request – "+mainDate())+"&body="+encodeURIComponent(m);ml.style.display="";}else ml.style.display="none";
   $("fb").style.display="block";
 }
 
@@ -1558,20 +1748,24 @@ async function submit(ev){
   try{
     const r=await fetch(CONFIG.endpoint,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(payload()),signal:ctl.signal});
     const j=await r.json();
-    if(j&&j.ok===true&&/^KH[EI]-\d{6}-[A-F0-9]{6}$/.test(String(j.reservationId))){sent=true;okKind=String(j.reservationId).charAt(2)==="I"?"inquiry":"standard";applyOk();$("rid").textContent=j.reservationId;$("formView").style.display="none";$("done").style.display="block";$("done").focus();$("done").scrollIntoView({block:"center"});const ow=$("okWa");if(CONFIG.whatsapp){ow.href=waLink("Reservation ID: "+j.reservationId+"\nI am sending photos of my luggage.");ow.style.display="";}else ow.style.display="none";}
+    if(j&&j.ok===true&&/^KH[EI]-\d{6}-[A-F0-9]{6}$/.test(String(j.reservationId))){sent=true;lastTrip=trip();okKind=String(j.reservationId).charAt(2)==="I"?"inquiry":"standard";applyOk();$("rid").textContent=j.reservationId;$("formView").style.display="none";$("done").style.display="block";$("done").focus();$("done").scrollIntoView({block:"center"});const ow=$("okWa");if(CONFIG.whatsapp){ow.href=waLink("Reservation ID: "+j.reservationId+"\nI am sending photos of my luggage.");ow.style.display="";}else ow.style.display="none";}
     else showFail("fail_p",j&&j.error?j.error:"BAD_RESPONSE");
   }catch(e){showFail("fail_p",e&&e.name==="AbortError"?"TIMEOUT":"NETWORK");}
   finally{clearTimeout(to);sending=false;$("send").disabled=sent;sendLabel();}
 }
 $("f").addEventListener("submit",submit);
-$("again").onclick=()=>{$("f").reset();Object.keys(bag).forEach(k=>bag[k]=0);sent=false;okKind="standard";twMsgKey="";reqId=newId();errs={};$("done").style.display="none";$("formView").style.display="block";$("fail").style.display="none";$("fb").style.display="none";applyLang();show(1);};
+function resetForm(){$("f").reset();Object.keys(bag).forEach(k=>bag[k]=0);sent=false;okKind="standard";twMsgKey="";reqId=newId();errs={};$("done").style.display="none";$("formView").style.display="block";$("fail").style.display="none";$("fb").style.display="none";applyLang();show(1);}
+$("again").onclick=resetForm;
+$("okBack").onclick=e=>{e.preventDefault();const ids=["name","wa","line","email","aname","addr","atype"],keep={};ids.forEach(k=>keep[k]=$(k).value);resetForm();document.querySelector("input[name=trip][value=departure]").checked=true;ids.forEach(k=>{$(k).value=keep[k];});onMode();$("book").scrollIntoView({block:"start"});};
 
 /* ============ misc UI ============ */
 $("tw").addEventListener("change",()=>{twMsgKey="";renderTW();});
 document.querySelectorAll('input[name=dmr]').forEach(r=>r.addEventListener("change",()=>{if(r.checked){$("svc").value=r.value;$("svc").dispatchEvent(new Event("change",{bubbles:true}));}}));
-["input","change"].forEach(ev=>$("f").addEventListener(ev,e=>{if(step===3&&e.target.id!=="legal")renderSummary();if(errs[e.target.id]){delete errs[e.target.id];renderErrors();}if(["date","time","svc","atype","method"].indexOf(e.target.id)>=0)onMode();}));
+["input","change"].forEach(ev=>$("f").addEventListener(ev,e=>{if(step===3&&e.target.id!=="legal")renderSummary();if(errs[e.target.id]){delete errs[e.target.id];renderErrors();}if(["date","time","svc","atype","method","ddate","dtime","cotime","dhand"].indexOf(e.target.id)>=0||e.target.name==="trip"){if(e.target.name==="trip"){errs={};renderErrors();}onMode();}}));
 $("lang").addEventListener("change",e=>{lang=e.target.value;applyLang();});
-$("date").min=jstToday();
+$("date").min=jstToday();$("ddate").min=jstToday();
+function setTab(k){const dep=k==="dep";$("stepsArr").classList.toggle("hide",dep);$("stepsDep").classList.toggle("hide",!dep);$("tabArr").setAttribute("aria-selected",String(!dep));$("tabDep").setAttribute("aria-selected",String(dep));}
+$("tabArr").onclick=()=>setTab("arr");$("tabDep").onclick=()=>setTab("dep");
 const dlg=$("dlg");
 function openDlg(k){
   if(k==="contact"){$("dlgH").textContent=t("ft_contact");const c=[];if(CONFIG.whatsapp)c.push("WhatsApp: +"+CONFIG.whatsapp.replace(/\D/g,""));if(CONFIG.line)c.push("LINE: "+CONFIG.line);if(CONFIG.email)c.push("Email: "+CONFIG.email);body($("dlgB"),c.length?c.join("\n"):"WhatsApp / LINE / Email: [to be set in CONFIG]");}
